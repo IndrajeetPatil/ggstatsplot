@@ -30,6 +30,7 @@ update_deps:
 	-e 'i <- d$$type == "Suggests" & !d$$package %in% rownames(installed.packages(priority = "base"))' \
 	-e 'd$$version[i] <- paste(">=", ap[d$$package[i], "Version"])' \
 	-e 'desc::desc_set_deps(d)'
+	Rscript -e 'remotes::install_deps(dependencies = TRUE, repos = "https://packagemanager.posit.co/cran/latest")'
 	Rscript -e 'roxygen2::roxygenise()'
 	Rscript -e 'codemetar::write_codemeta()'
 
