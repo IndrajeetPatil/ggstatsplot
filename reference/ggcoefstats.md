@@ -383,4 +383,7 @@ ggcoefstats(
 library(lme4)
 #> Loading required package: Matrix
 ggcoefstats(lmer(Reaction ~ Days + (Days | Subject), sleepstudy), effects = "fixed")
+#> Consider setting `ci_method = "satterthwaite"` for better coverage and
+#>   type-1 error control.
+#>   This message will only show once per session.
 ```
