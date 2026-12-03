@@ -13,7 +13,8 @@ from it instead of editing them by hand.
 
 1. Run `make update_deps` and `prek update`. `make update_deps` tidies
    `DESCRIPTION`, raises the minimum versions of all Imports and Suggests to
-   the latest CRAN releases, re-runs roxygen, and regenerates `codemeta.json`.
+   the latest CRAN releases, installs the updated dependencies so roxygen can
+   load the package, re-runs roxygen, and regenerates `codemeta.json`.
    `prek update` bumps the hook revisions in `.pre-commit-config.yaml`. Use
    `make install_deps` instead when the goal is only to install the
    dependencies already declared.
