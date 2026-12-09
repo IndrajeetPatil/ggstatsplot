@@ -2,6 +2,11 @@
 
 ## MINOR CHANGES
 
+- Pairwise comparisons in `ggpiestats()` and `ggbarstats()` now use Pearson's
+  chi-squared tests instead of Fisher's exact tests, following
+  `{statsExpressions}`. Fisher's exact test failed for many moderately large
+  tables, so their pairwise comparisons were silently missing.
+
 - When a statistical test or other plot component fails, the plotting
   functions now warn with the underlying error instead of silently omitting
   the results from the plot (#1207).
