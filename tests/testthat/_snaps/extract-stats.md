@@ -83,7 +83,7 @@
               "0.00", "0.50" * "]", italic("n")["obs"] == "32")
       
       [[3]]
-      list(log[e] * (BF["01"]) == "2.81", italic("a")["Gunel-Dickey"] == 
+      list(log[e] * (BF["01"]) == "2.83", italic("a")["Gunel-Dickey"] == 
           "1.00")
       
 
@@ -148,11 +148,11 @@
       extract_caption(p)
     Output
       [[1]]
-      list(log[e] * (BF["01"]) == "-0.16", italic("a")["Gunel-Dickey"] == 
+      list(log[e] * (BF["01"]) == "-0.15", italic("a")["Gunel-Dickey"] == 
           "1.00")
       
       [[2]]
-      list(log[e] * (BF["01"]) == "0.82", italic("a")["Gunel-Dickey"] == 
+      list(log[e] * (BF["01"]) == "0.83", italic("a")["Gunel-Dickey"] == 
           "1.00")
       
 

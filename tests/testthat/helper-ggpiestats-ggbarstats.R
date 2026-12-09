@@ -56,18 +56,37 @@ expect_custom_aesthetics_plot <- function(plot_fn) {
   )
 }
 
+# muffle only the expected warnings about statistics that could not be computed
+# for degenerate tables, so that any other warning still fails the test
+suppress_failed_stats <- function(expr) {
+  withCallingHandlers(
+    expr,
+    warning = function(w) {
+      if (
+        grepl(
+          "results are omitted from the plot",
+          conditionMessage(w),
+          fixed = TRUE
+        )
+      ) {
+        invokeRestart("muffleWarning")
+      }
+    }
+  )
+}
+
 # plots where `y` or `x` has a single level
 expect_dropped_levels_plots <- function(plot_fn) {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "works with dropped levels",
-    fig = plot_fn(mtcars_automatic, cyl, am)
+    fig = suppress_failed_stats(plot_fn(mtcars_automatic, cyl, am))
   )
 
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "prop test fails with dropped levels",
-    fig = plot_fn(mtcars_automatic, am, cyl)
+    fig = suppress_failed_stats(plot_fn(mtcars_automatic, am, cyl))
   )
 }
 
