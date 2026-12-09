@@ -45,12 +45,13 @@
 #'
 #' @section Pairwise comparisons:
 #' When there is a two-way table, `x` has more than two levels, and
-#' `paired = FALSE`, pairwise contingency table analyses (Fisher's exact tests)
-#' are computed using [statsExpressions::pairwise_contingency_table()]. These
-#' results are **not** displayed in the plot: unlike the brackets in box/violin
-#' plots, pie and bar charts (which are designed to stay visually congruent)
-#' have no natural or established way to show pairwise comparisons. Retrieve
-#' them as a data frame with `extract_stats(plot)$pairwise_comparisons_data`.
+#' `paired = FALSE`, pairwise contingency table analyses (Pearson's chi-squared
+#' tests) are computed using [statsExpressions::pairwise_contingency_table()].
+#' These results are **not** displayed in the plot: unlike the brackets in
+#' box/violin plots, pie and bar charts (which are designed to stay visually
+#' congruent) have no natural or established way to show pairwise comparisons.
+#' Retrieve them as a data frame with
+#' `extract_stats(plot)$pairwise_comparisons_data`.
 #'
 #' @seealso [grouped_ggpiestats()], [ggbarstats()], [grouped_ggbarstats()]
 #'
