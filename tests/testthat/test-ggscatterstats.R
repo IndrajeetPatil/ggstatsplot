@@ -117,6 +117,17 @@ test_that("subtitle output - ggscatterstats", {
   expect_identical(p_sub, fun_sub)
 })
 
+test_that("failed statistics are reported instead of silently omitted", {
+  # a non-numeric `x` is dropped by `correlation()`, so the test fails
+  df <- data.frame(x = letters[1:10], y = c(1, 3, 2, 5, 4, 6, 8, 7, 9, 10))
+
+  p <- expect_warning(
+    ggscatterstats(df, x, y, bf.message = FALSE),
+    regexp = "results are omitted from the plot"
+  )
+  expect_null(extract_subtitle(p))
+})
+
 # marginal histogram bins and scales ----------------------------------------
 
 test_that("custom marginal histogram bins and scales", {

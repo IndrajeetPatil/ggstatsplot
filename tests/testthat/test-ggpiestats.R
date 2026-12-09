@@ -74,13 +74,14 @@ test_that("grouped_ggpiestats works", {
   expect_doppelganger(
     title = "grouped_ggpiestats with two-way table",
     variant = tolower(Sys.info()[["sysname"]]),
-    fig = grouped_ggpiestats(
+    # one panel has a single `class` level, so its statistics cannot be computed
+    fig = suppress_failed_stats(grouped_ggpiestats(
       mpg_short,
       x = cyl,
       y = class,
       grouping.var = drv,
       label.repel = TRUE
-    )
+    ))
   )
 })
 

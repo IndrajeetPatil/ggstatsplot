@@ -117,11 +117,23 @@
 }
 
 
+# Errors become warnings, so the plot is still drawn without the failed
+# component. Use `.quiet = TRUE` only where the caller handles `NULL` itself.
 #' @noRd
-.eval_f <- purrr::possibly(
-  function(.f, ...) suppressWarnings(suppressMessages(exec(.f, ...))),
-  otherwise = NULL
-)
+.eval_f <- function(.f, ..., .quiet = FALSE) {
+  tryCatch(
+    suppressWarnings(suppressMessages(exec(.f, ...))),
+    error = function(e) {
+      if (!.quiet) {
+        rlang::warn(
+          "Computation failed, so its results are omitted from the plot.",
+          parent = e
+        )
+      }
+      NULL
+    }
+  )
+}
 
 
 #' @noRd

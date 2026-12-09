@@ -1,3 +1,11 @@
+# ggstatsplot 1.1.4.9000
+
+## MINOR CHANGES
+
+- When a statistical test or other plot component fails, the plotting
+  functions now warn with the underlying error instead of silently omitting
+  the results from the plot (#1207).
+
 # ggstatsplot 1.1.4
 
 ## BUG FIXES

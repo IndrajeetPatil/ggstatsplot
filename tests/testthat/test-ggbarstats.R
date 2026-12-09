@@ -40,7 +40,14 @@ test_that("edge cases", {
     )
     sum(layer_labels == ".p.label")
   }
-  expect_identical(p_label_layers(ggbarstats(mtcars_automatic, am, cyl)), 0L)
+  expect_identical(
+    p_label_layers(suppress_failed_stats(ggbarstats(
+      mtcars_automatic,
+      am,
+      cyl
+    ))),
+    0L
+  )
   expect_identical(p_label_layers(ggbarstats(mtcars, am, cyl)), 1L)
 
   too_many_levels <- tibble::tibble(x = factor(seq_len(25L)))
@@ -82,12 +89,13 @@ test_that("grouped_ggbarstats works", {
   set.seed(123)
   expect_doppelganger(
     title = "grouped_ggbarstats with two-way table",
-    fig = grouped_ggbarstats(
+    # one panel has a single `class` level, so its statistics cannot be computed
+    fig = suppress_failed_stats(grouped_ggbarstats(
       data = mpg_short,
       x = cyl,
       y = class,
       grouping.var = drv
-    )
+    ))
   )
 })
 

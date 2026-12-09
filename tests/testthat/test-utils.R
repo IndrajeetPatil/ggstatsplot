@@ -101,7 +101,11 @@ test_that(".validate_palette warns and returns default for old-style palette", {
 
 # .eval_f ------------------------------------
 
-test_that(".eval_f works as expected", {
+test_that(".eval_f surfaces errors as warnings", {
   f <- function() stop("Not working", call. = FALSE)
-  expect_null(.eval_f(f))
+  expect_warning(
+    expect_null(.eval_f(f)),
+    regexp = "results are omitted from the plot"
+  )
+  expect_no_warning(expect_null(.eval_f(f, .quiet = TRUE)))
 })

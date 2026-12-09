@@ -190,7 +190,7 @@ onesample_data <- function(data, x, y, digits = 2L, ratio = NULL) {
 #' @autoglobal
 #' @noRd
 .chisq_test_safe <- function(data, x, ratio) {
-  .eval_f(contingency_table, data, x, ratio = ratio) %||%
+  .eval_f(contingency_table, data, x, ratio = ratio, .quiet = TRUE) %||%
     tibble(
       statistic = NA_real_,
       p.value = NA_real_,
