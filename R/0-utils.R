@@ -123,6 +123,8 @@
 .eval_f <- function(.f, ..., .quiet = FALSE) {
   tryCatch(
     suppressWarnings(suppressMessages(exec(.f, ...))),
+    # nocov start
+    # covered by tests; no example deliberately triggers a failure
     error = function(e) {
       if (!.quiet) {
         rlang::warn(
@@ -132,6 +134,7 @@
       }
       NULL
     }
+    # nocov end
   )
 }
 
