@@ -10,6 +10,9 @@ on:
 
 name: lint
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     uses: IndrajeetPatil/workflows/.github/workflows/lint.yaml@main

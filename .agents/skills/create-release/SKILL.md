@@ -11,16 +11,21 @@ then publish the GitHub Release from `main` only after CRAN acceptance.
 ## Establish the release target
 
 1. Read `AGENTS.md` and `.github/workflows/submit-cran.yaml`.
+
 2. Verify GitHub authentication, fetch `origin`, and preserve unrelated local
    changes. Use a clean worktree when needed.
+
 3. Query CRAN for the latest version actually published. Cross-check it against
    `DESCRIPTION`, open release pull requests, and GitHub tags and releases.
+
 4. If resuming an existing release branch, pull request, or rejected
    submission, keep its target version. Do not increment past it or create a
    duplicate.
+
 5. When starting a new release and the user has not specified the release type,
    ask whether it is `patch`, `minor`, or `major`. Compute the new version from
    the CRAN-published version, not from an unaccepted submission.
+
 6. Start a new `release-x.y.z` branch from the latest `origin/main` only when no
    matching release is already in flight.
 
@@ -84,11 +89,14 @@ then publish the GitHub Release from `main` only after CRAN acceptance.
    workflow must build and submit to CRAN while the GitHub Release job is
    skipped. Inspect the logs and verify that no tag or GitHub Release was
    created. Record the workflow run's head SHA as the exact submitted commit.
+
 3. If submission fails, fix it on the same release branch and retry only after
    the updated pull request checks are green.
+
 4. When submission succeeds, report the exact version and workflow run, remind
    the maintainer to confirm the CRAN email, and stop. Submission success and
    email confirmation are not CRAN acceptance.
+
 5. Never merge the pull request, create a tag, or create a GitHub Release until
    the user explicitly states that CRAN accepted the package.
 
@@ -96,12 +104,15 @@ then publish the GitHub Release from `main` only after CRAN acceptance.
 
 1. After the user explicitly reports acceptance, verify that CRAN publishes the
    target version.
+
 2. Squash-merge the `CRAN Release` pull request and verify that `main` contains
    the accepted version.
+
 3. Dispatch `submit-cran.yaml` from `main` and watch it to completion. On the
    default branch, the reusable workflow must skip CRAN submission, resolve the
    most recently merged matching `CRAN Release <version>` pull request, and
    rebuild and publish from that pull request's original submitted head SHA.
+
 4. Verify that the tag targets the recorded submitted SHA, not a later `main`
    tree; the source tarball is attached; and the release body is the complete
    matching `NEWS.md` version section verbatim. Never use generated release

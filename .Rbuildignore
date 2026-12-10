@@ -31,7 +31,8 @@ README.html
 ^\.github/workflows/pr-commands\.yaml$
 ^\.httr-oauth$
 ^\.lintr$
-^\.pre-commit-config\.yaml$
+^\.rumdl\.toml$
+^\.rumdl_cache$
 ^\.travis\.yml$
 ^\cache$
 ^_pkgdown\.yaml$
@@ -53,6 +54,7 @@ README.html
 ^old/.
 ^paper.*$
 ^pkgdown$
+^prek\.toml$
 ^revdep$
 ^robots\.txt$
 ^tests/manual$

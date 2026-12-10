@@ -3,6 +3,9 @@ name: check-formatting
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   format:
     uses: IndrajeetPatil/workflows/.github/workflows/check-formatting.yaml@main
