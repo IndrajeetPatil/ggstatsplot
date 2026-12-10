@@ -8,6 +8,9 @@ on:
 
 name: check-extra
 
+permissions:
+  contents: read
+
 jobs:
   check-extra:
     uses: IndrajeetPatil/workflows/.github/workflows/check-extra.yaml@main

@@ -8,6 +8,9 @@ on:
 
 name: check-docs
 
+permissions:
+  contents: read
+
 jobs:
   check-docs:
     uses: IndrajeetPatil/workflows/.github/workflows/check-docs.yaml@main

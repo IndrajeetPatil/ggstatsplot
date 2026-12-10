@@ -9,8 +9,11 @@ on:
 
 name: pkgdown
 
+permissions:
+  contents: read
+
 jobs:
   pkgdown:
     uses: IndrajeetPatil/workflows/.github/workflows/pkgdown.yaml@main
     permissions:
-      contents: write
+      contents: write # Deploy built pkgdown site to the gh-pages branch

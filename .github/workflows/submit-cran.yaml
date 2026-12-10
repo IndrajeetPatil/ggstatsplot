@@ -3,8 +3,11 @@ on:
 
 name: submit-cran
 
+permissions:
+  contents: read
+
 jobs:
   submit-cran:
     uses: IndrajeetPatil/workflows/.github/workflows/submit-cran.yaml@main
     permissions:
-      contents: write
+      contents: write # Create GitHub release tag and attach tarball after CRAN acceptance
