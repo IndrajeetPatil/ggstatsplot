@@ -41,8 +41,10 @@ roxygen output.
 ## Versioning and changelog
 
 - Development versions use a fourth-component `.9000` suffix.
+
 - Keep the version in `DESCRIPTION`, `codemeta.json`, and the first
   `NEWS.md` heading synchronized.
+
 - Record user-facing compatibility or behavior changes in `NEWS.md`;
   omit routine dependency, formatting, lint, test, CI, and
   generated-file maintenance.
@@ -91,15 +93,19 @@ roxygen output.
   `Rscript -e 'roxygen2::roxygenise()'` and commit the generated
   `NAMESPACE`, `man/*.Rd`, `API` (from `pkgapi`), and `R/globals.R`
   (from `roxyglobals`). Do not edit generated files by hand.
+
 - `pkgapi` is not on CRAN; install it with `pak::pak("r-lib/pkgapi")`.
+
 - Regenerate with the roxygen2 release in `Config/roxygen2/version`. A
   newer release rewrites that field and may reformat `NAMESPACE`; bump
   it only deliberately, together with the regenerated output.
+
 - Several parameters are inherited from `statsExpressions` via
   `@inheritParams`, so generated `.Rd` text depends on the installed
   version. Regenerate against the version `DESCRIPTION` requires (its
   GitHub development version while listed under `Remotes`, otherwise its
   CRAN release).
+
 - Shared documentation lives in fragments; edit the fragment, not the
   generated output. `man/rmd-fragments/*.Rmd` are pulled into function
   docs with roxygen `child=` chunks and into `vignettes/web_only/`
@@ -117,8 +123,10 @@ Task-specific procedures live in `.agents/skills/<name>/SKILL.md`. Read
 one only when the task matches it:
 
 - `create-release`: prepare, submit, resume, or publish a CRAN release.
+
 - `update-dependencies`: update dependencies, change the minimum R
   version, or add, remove, or move a dependency.
+
 - `maintain-ci`: change or debug workflows under `.github/workflows/`.
 
 User-invoked prompts (`address-review.md`, `simplify-codebase.md`, and
@@ -148,17 +156,11 @@ interpretation of CodSpeed results.
 
 ## Learn from mistakes
 
-When a check fails, a reviewer raises a finding, or you notice a mistake
-in your own work, fix it, then ask what led you to it. If `AGENTS.md`, a
-skill, its scripts or templates, a prompt, or a doc gave missing,
-ambiguous, or wrong guidance, correct that guidance in the same pull
-request, stating the general rule rather than the incident. Never weaken
-a quality gate instead.
+When a check failure, review finding, or mistake exposes missing,
+ambiguous, or wrong guidance in `AGENTS.md`, a skill, a prompt, or a
+doc, fix the general rule in the same pull request.
 
 ## Pull requests
-
-Follow these rules without relying on any instructions outside this
-repository:
 
 - Write every commit message and PR title as a Conventional Commit,
   `type(scope): description`, lowercase and imperative, with an allowed
@@ -188,9 +190,8 @@ repository:
   other reviewer or silence counts as approval. Once usage refreshes,
   comment `@codex review` once; only this case needs the comment.
 
-- Once CI is green and the review gate is met, squash-merge, then verify
-  the merged state. Recheck the head, threads, and checks immediately
-  before merging, and never bypass branch protections. Because only the
+- Recheck the current head, threads, and checks immediately before
+  squash-merging, and never bypass branch protections. Because only the
   repository owner can contribute, a coding agent may use admin
   privileges to squash-merge when GitHub’s required human approval is
   the only remaining blocker. Never use admin privileges to bypass

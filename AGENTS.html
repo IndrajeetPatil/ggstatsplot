@@ -107,9 +107,9 @@
 </div>
 <div class="section level2">
 <h2 id="versioning-and-changelog">Versioning and changelog<a class="anchor" aria-label="anchor" href="#versioning-and-changelog"></a></h2>
-<ul><li>Development versions use a fourth-component <code>.9000</code> suffix.</li>
-<li>Keep the version in <code>DESCRIPTION</code>, <code>codemeta.json</code>, and the first <code>NEWS.md</code> heading synchronized.</li>
-<li>Record user-facing compatibility or behavior changes in <code>NEWS.md</code>; omit routine dependency, formatting, lint, test, CI, and generated-file maintenance.</li>
+<ul><li><p>Development versions use a fourth-component <code>.9000</code> suffix.</p></li>
+<li><p>Keep the version in <code>DESCRIPTION</code>, <code>codemeta.json</code>, and the first <code>NEWS.md</code> heading synchronized.</p></li>
+<li><p>Record user-facing compatibility or behavior changes in <code>NEWS.md</code>; omit routine dependency, formatting, lint, test, CI, and generated-file maintenance.</p></li>
 </ul></div>
 <div class="section level2">
 <h2 id="testing">Testing<a class="anchor" aria-label="anchor" href="#testing"></a></h2>
@@ -127,22 +127,18 @@
 </ul></div>
 <div class="section level2">
 <h2 id="roxygen-documentation">Roxygen documentation<a class="anchor" aria-label="anchor" href="#roxygen-documentation"></a></h2>
-<ul><li>After changing roxygen comments, run <code>Rscript -e 'roxygen2::roxygenise()'</code> and commit the generated <code>NAMESPACE</code>, <code>man/*.Rd</code>, <code>API</code> (from <code>pkgapi</code>), and <code>R/globals.R</code> (from <code>roxyglobals</code>). Do not edit generated files by hand.</li>
-<li>
-<code>pkgapi</code> is not on CRAN; install it with <code>pak::pak("r-lib/pkgapi")</code>.</li>
-<li>Regenerate with the roxygen2 release in <code>Config/roxygen2/version</code>. A newer release rewrites that field and may reformat <code>NAMESPACE</code>; bump it only deliberately, together with the regenerated output.</li>
-<li>Several parameters are inherited from <code>statsExpressions</code> via <code>@inheritParams</code>, so generated <code>.Rd</code> text depends on the installed version. Regenerate against the version <code>DESCRIPTION</code> requires (its GitHub development version while listed under <code>Remotes</code>, otherwise its CRAN release).</li>
-<li>Shared documentation lives in fragments; edit the fragment, not the generated output. <code>man/rmd-fragments/*.Rmd</code> are pulled into function docs with roxygen <code>child=</code> chunks and into <code>vignettes/web_only/</code> articles with <code>asis</code> file chunks. <code>man/md-fragments/*.md</code> are included by vignettes with <code>asis</code> file chunks. In articles, use <code>asis</code> file chunks rather than <code>child=</code>: pkgdown renders them from a temporary file, so relative child paths do not resolve. The closing sections shared by the articles live in <code>vignettes/web_only/_footer.Rmd</code>, which contains R code and is therefore knitted from a chunk with <code>knitr::knit_child(text = readLines(...))</code>.</li>
+<ul><li><p>After changing roxygen comments, run <code>Rscript -e 'roxygen2::roxygenise()'</code> and commit the generated <code>NAMESPACE</code>, <code>man/*.Rd</code>, <code>API</code> (from <code>pkgapi</code>), and <code>R/globals.R</code> (from <code>roxyglobals</code>). Do not edit generated files by hand.</p></li>
+<li><p><code>pkgapi</code> is not on CRAN; install it with <code>pak::pak("r-lib/pkgapi")</code>.</p></li>
+<li><p>Regenerate with the roxygen2 release in <code>Config/roxygen2/version</code>. A newer release rewrites that field and may reformat <code>NAMESPACE</code>; bump it only deliberately, together with the regenerated output.</p></li>
+<li><p>Several parameters are inherited from <code>statsExpressions</code> via <code>@inheritParams</code>, so generated <code>.Rd</code> text depends on the installed version. Regenerate against the version <code>DESCRIPTION</code> requires (its GitHub development version while listed under <code>Remotes</code>, otherwise its CRAN release).</p></li>
+<li><p>Shared documentation lives in fragments; edit the fragment, not the generated output. <code>man/rmd-fragments/*.Rmd</code> are pulled into function docs with roxygen <code>child=</code> chunks and into <code>vignettes/web_only/</code> articles with <code>asis</code> file chunks. <code>man/md-fragments/*.md</code> are included by vignettes with <code>asis</code> file chunks. In articles, use <code>asis</code> file chunks rather than <code>child=</code>: pkgdown renders them from a temporary file, so relative child paths do not resolve. The closing sections shared by the articles live in <code>vignettes/web_only/_footer.Rmd</code>, which contains R code and is therefore knitted from a chunk with <code>knitr::knit_child(text = readLines(...))</code>.</p></li>
 </ul></div>
 <div class="section level2">
 <h2 id="repository-skills-and-prompts">Repository skills and prompts<a class="anchor" aria-label="anchor" href="#repository-skills-and-prompts"></a></h2>
 <p>Task-specific procedures live in <code>.agents/skills/&lt;name&gt;/SKILL.md</code>. Read one only when the task matches it:</p>
-<ul><li>
-<code>create-release</code>: prepare, submit, resume, or publish a CRAN release.</li>
-<li>
-<code>update-dependencies</code>: update dependencies, change the minimum R version, or add, remove, or move a dependency.</li>
-<li>
-<code>maintain-ci</code>: change or debug workflows under <code>.github/workflows/</code>.</li>
+<ul><li><p><code>create-release</code>: prepare, submit, resume, or publish a CRAN release.</p></li>
+<li><p><code>update-dependencies</code>: update dependencies, change the minimum R version, or add, remove, or move a dependency.</p></li>
+<li><p><code>maintain-ci</code>: change or debug workflows under <code>.github/workflows/</code>.</p></li>
 </ul><p>User-invoked prompts (<code>address-review.md</code>, <code>simplify-codebase.md</code>, and <code>update-deps.md</code>) live in <code>.github/prompts/</code>. Keep each topic in exactly one place: this file for every-session rules, a skill or prompt for task-specific procedures.</p>
 </div>
 <div class="section level2">
@@ -156,18 +152,17 @@
 </div>
 <div class="section level2">
 <h2 id="learn-from-mistakes">Learn from mistakes<a class="anchor" aria-label="anchor" href="#learn-from-mistakes"></a></h2>
-<p>When a check fails, a reviewer raises a finding, or you notice a mistake in your own work, fix it, then ask what led you to it. If <code>AGENTS.md</code>, a skill, its scripts or templates, a prompt, or a doc gave missing, ambiguous, or wrong guidance, correct that guidance in the same pull request, stating the general rule rather than the incident. Never weaken a quality gate instead.</p>
+<p>When a check failure, review finding, or mistake exposes missing, ambiguous, or wrong guidance in <code>AGENTS.md</code>, a skill, a prompt, or a doc, fix the general rule in the same pull request.</p>
 </div>
 <div class="section level2">
 <h2 id="pull-requests">Pull requests<a class="anchor" aria-label="anchor" href="#pull-requests"></a></h2>
-<p>Follow these rules without relying on any instructions outside this repository:</p>
 <ul><li><p>Write every commit message and PR title as a Conventional Commit, <code>type(scope): description</code>, lowercase and imperative, with an allowed type (<code>build</code>, <code>chore</code>, <code>ci</code>, <code>docs</code>, <code>feat</code>, <code>fix</code>, <code>perf</code>, <code>refactor</code>, <code>revert</code>, <code>style</code>, <code>test</code>). Keep the PR title and body in sync with the net diff.</p></li>
 <li><p>Open every PR ready for review with <code>gh pr create</code>, never as a draft.</p></li>
 <li><p>Never add agent or tool attribution to commits, PRs, or comments.</p></li>
 <li><p>After opening or pushing, wait for hosted CI to finish. Inspect failed jobs, fix the cause, run the local checks (<code>make check</code> and <code>make hooks</code>), push, and repeat. Skipped, queued, or failing required checks are not success.</p></li>
 <li><p>If an automatic AI review (Codex, for the owner) runs on the PR, wait for its result instead of requesting one. Fix merited findings, reply to and resolve addressed threads, and continue until the review approves the current head with no unresolved findings; if Codex chooses not to re-review a small follow-up push, an earlier Codex thumbs-up with no findings still counts. Never write <code>@codex</code> anywhere in a PR, even in backticks: it cancels the automatic review. Say “a Codex review request” instead.</p></li>
 <li><p>If Codex reports exhausted usage, leave the PR open and report it; no other reviewer or silence counts as approval. Once usage refreshes, comment <code>@codex review</code> once; only this case needs the comment.</p></li>
-<li><p>Once CI is green and the review gate is met, squash-merge, then verify the merged state. Recheck the head, threads, and checks immediately before merging, and never bypass branch protections. Because only the repository owner can contribute, a coding agent may use admin privileges to squash-merge when GitHub’s required human approval is the only remaining blocker. Never use admin privileges to bypass builds or Codex approval.</p></li>
+<li><p>Recheck the current head, threads, and checks immediately before squash-merging, and never bypass branch protections. Because only the repository owner can contribute, a coding agent may use admin privileges to squash-merge when GitHub’s required human approval is the only remaining blocker. Never use admin privileges to bypass builds or Codex approval.</p></li>
 <li><p>Update a PR branch from <code>main</code> only to resolve conflicts or pick up a change the PR depends on, never just to bring it up to date.</p></li>
 <li><p>Report local validation, hosted CI, review, and merge state separately. If an external blocker stops completion, leave the PR open and say so.</p></li>
 </ul></div>
