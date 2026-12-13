@@ -1,6 +1,6 @@
+# Every action and reusable workflow must stay pinned to a full commit SHA.
 rules:
   unpinned-uses:
     config:
       policies:
-        "IndrajeetPatil/*": ref-pin
         "*": hash-pin

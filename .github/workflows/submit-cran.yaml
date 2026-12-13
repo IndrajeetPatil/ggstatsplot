@@ -8,6 +8,6 @@ permissions:
 
 jobs:
   submit-cran:
-    uses: IndrajeetPatil/workflows/.github/workflows/submit-cran.yaml@main
+    uses: IndrajeetPatil/workflows/.github/workflows/submit-cran.yaml@a3137dfd6b5a17e50c4f3a6a5f2432fde74da921 # v1.0.0
     permissions:
       contents: write # Create GitHub release tag and attach tarball after CRAN acceptance

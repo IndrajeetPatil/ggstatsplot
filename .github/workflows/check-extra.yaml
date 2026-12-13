@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   check-extra:
-    uses: IndrajeetPatil/workflows/.github/workflows/check-extra.yaml@main
+    uses: IndrajeetPatil/workflows/.github/workflows/check-extra.yaml@a3137dfd6b5a17e50c4f3a6a5f2432fde74da921 # v1.0.0
     with:
       extra-packages: |
         local::.

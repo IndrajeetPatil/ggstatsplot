@@ -9,7 +9,7 @@ description: Change, debug, or add GitHub Actions workflows under .github/workfl
 
 Workflows under `.github/workflows/` are thin callers of reusable workflows in
 `IndrajeetPatil/workflows`
-(`uses: IndrajeetPatil/workflows/.github/workflows/<name>.yaml@main`).
+(`uses: IndrajeetPatil/workflows/.github/workflows/<name>.yaml@<commit-sha> # vX.Y.Z`).
 
 - Change the caller's `with:` inputs rather than copying a reusable workflow
   into this repository.
