@@ -8,4 +8,4 @@ permissions:
 
 jobs:
   format:
-    uses: IndrajeetPatil/workflows/.github/workflows/check-formatting.yaml@a3137dfd6b5a17e50c4f3a6a5f2432fde74da921 # v1.0.0
+    uses: IndrajeetPatil/workflows/.github/workflows/check-formatting.yaml@779d167093455557f97e3dc55c2299c7b979fa23 # v3.0.0

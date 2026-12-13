@@ -13,7 +13,7 @@ permissions:
 jobs:
   deploy-seo-files:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
-    uses: IndrajeetPatil/workflows/.github/workflows/seo-files.yaml@a3137dfd6b5a17e50c4f3a6a5f2432fde74da921 # v1.0.0
+    uses: IndrajeetPatil/workflows/.github/workflows/seo-files.yaml@779d167093455557f97e3dc55c2299c7b979fa23 # v3.0.0
     with:
       package-name: "ggstatsplot"
     permissions:
