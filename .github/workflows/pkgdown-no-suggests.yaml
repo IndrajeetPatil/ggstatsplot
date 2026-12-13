@@ -9,8 +9,4 @@ permissions:
 
 jobs:
   pkgdown-no-suggests:
-    uses: IndrajeetPatil/workflows/.github/workflows/pkgdown.yaml@a3137dfd6b5a17e50c4f3a6a5f2432fde74da921 # v1.0.0
-    permissions:
-      contents: write # Required by called workflow's deploy job (skipped when no-suggests is true)
-    with:
-      no-suggests: true
+    uses: IndrajeetPatil/workflows/.github/workflows/pkgdown-no-suggests.yaml@0630c7942edbf03c78fa3d6c163eaec1244a0f97 # v3.0.1
