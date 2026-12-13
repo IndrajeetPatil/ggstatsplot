@@ -22,4 +22,4 @@ jobs:
     permissions:
       contents: read
       id-token: write # Mint short-lived OIDC token to upload CodSpeed benchmark results
-    uses: IndrajeetPatil/workflows/.github/workflows/r-benchmarks.yaml@main
+    uses: IndrajeetPatil/workflows/.github/workflows/r-benchmarks.yaml@a3137dfd6b5a17e50c4f3a6a5f2432fde74da921 # v1.0.0
