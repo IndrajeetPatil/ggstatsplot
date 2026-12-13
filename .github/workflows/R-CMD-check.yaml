@@ -6,6 +6,9 @@ on:
 
 name: R-CMD-check
 
+permissions:
+  contents: read
+
 jobs:
   R-CMD-check:
     uses: IndrajeetPatil/workflows/.github/workflows/R-CMD-check.yaml@main

@@ -6,7 +6,7 @@ description: Update dependencies and ensure the codebase is compatible with the 
 # Update Dependencies and Refactor Codebase
 
 Follow the `update-dependencies` skill to refresh package dependency
-constraints in `DESCRIPTION`, bump hook revisions in `.pre-commit-config.yaml`,
+constraints in `DESCRIPTION`, bump hook revisions in `prek.toml`,
 and keep the codebase compatible with the latest versions while passing the
 validation gate in `AGENTS.md`.
 

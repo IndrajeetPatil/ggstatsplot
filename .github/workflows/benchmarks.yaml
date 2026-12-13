@@ -21,5 +21,5 @@ jobs:
       contains(github.event.pull_request.title, 'CRAN Release')
     permissions:
       contents: read
-      id-token: write
+      id-token: write # Mint short-lived OIDC token to upload CodSpeed benchmark results
     uses: IndrajeetPatil/workflows/.github/workflows/r-benchmarks.yaml@main

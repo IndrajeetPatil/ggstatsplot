@@ -1,10 +1,14 @@
 on:
-  workflow_run:
+  # Safe here: triggers only on branches: [main] and checks out gh-pages only
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: ["pkgdown"]
     types: [completed]
     branches: [main]
 
 name: Deploy SEO and agentic discovery files
+
+permissions:
+  contents: read
 
 jobs:
   deploy-seo-files:
@@ -13,4 +17,4 @@ jobs:
     with:
       package-name: "ggstatsplot"
     permissions:
-      contents: write
+      contents: write # Push generated SEO and discovery files to the gh-pages branch

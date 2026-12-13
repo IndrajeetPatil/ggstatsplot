@@ -35,8 +35,10 @@ only renders `README.Rmd`; it does not regenerate roxygen output.
 ## Versioning and changelog
 
 - Development versions use a fourth-component `.9000` suffix.
+
 - Keep the version in `DESCRIPTION`, `codemeta.json`, and the first `NEWS.md`
   heading synchronized.
+
 - Record user-facing compatibility or behavior changes in `NEWS.md`; omit
   routine dependency, formatting, lint, test, CI, and generated-file
   maintenance.
@@ -80,14 +82,18 @@ only renders `README.Rmd`; it does not regenerate roxygen output.
 - After changing roxygen comments, run `Rscript -e 'roxygen2::roxygenise()'`
   and commit the generated `NAMESPACE`, `man/*.Rd`, `API` (from `pkgapi`), and
   `R/globals.R` (from `roxyglobals`). Do not edit generated files by hand.
+
 - `pkgapi` is not on CRAN; install it with `pak::pak("r-lib/pkgapi")`.
+
 - Regenerate with the roxygen2 release in `Config/roxygen2/version`. A newer
   release rewrites that field and may reformat `NAMESPACE`; bump it only
   deliberately, together with the regenerated output.
+
 - Several parameters are inherited from `statsExpressions` via
   `@inheritParams`, so generated `.Rd` text depends on the installed version.
   Regenerate against the version `DESCRIPTION` requires (its GitHub development
   version while listed under `Remotes`, otherwise its CRAN release).
+
 - Shared documentation lives in fragments; edit the fragment, not the generated
   output. `man/rmd-fragments/*.Rmd` are pulled into function docs with roxygen
   `child=` chunks and into `vignettes/web_only/` articles with `asis` file
@@ -104,8 +110,10 @@ Task-specific procedures live in `.agents/skills/<name>/SKILL.md`. Read one
 only when the task matches it:
 
 - `create-release`: prepare, submit, resume, or publish a CRAN release.
+
 - `update-dependencies`: update dependencies, change the minimum R version, or
   add, remove, or move a dependency.
+
 - `maintain-ci`: change or debug workflows under `.github/workflows/`.
 
 User-invoked prompts (`address-review.md`, `simplify-codebase.md`, and

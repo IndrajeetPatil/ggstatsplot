@@ -6,6 +6,9 @@ on:
 
 name: pkgdown-no-suggests
 
+permissions:
+  contents: read
+
 jobs:
   pkgdown-no-suggests:
     uses: IndrajeetPatil/workflows/.github/workflows/pkgdown.yaml@main
