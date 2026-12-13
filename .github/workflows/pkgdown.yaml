@@ -14,6 +14,6 @@ permissions:
 
 jobs:
   pkgdown:
-    uses: IndrajeetPatil/workflows/.github/workflows/pkgdown.yaml@779d167093455557f97e3dc55c2299c7b979fa23 # v3.0.0
+    uses: IndrajeetPatil/workflows/.github/workflows/pkgdown.yaml@0630c7942edbf03c78fa3d6c163eaec1244a0f97 # v3.0.1
     permissions:
       contents: write # Deploy built pkgdown site to the gh-pages branch

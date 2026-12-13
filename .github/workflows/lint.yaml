@@ -15,4 +15,4 @@ permissions:
 
 jobs:
   lint:
-    uses: IndrajeetPatil/workflows/.github/workflows/lint.yaml@779d167093455557f97e3dc55c2299c7b979fa23 # v3.0.0
+    uses: IndrajeetPatil/workflows/.github/workflows/lint.yaml@0630c7942edbf03c78fa3d6c163eaec1244a0f97 # v3.0.1
