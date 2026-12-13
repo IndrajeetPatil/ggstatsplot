@@ -156,17 +156,18 @@
 </div>
 <div class="section level2">
 <h2 id="learn-from-mistakes">Learn from mistakes<a class="anchor" aria-label="anchor" href="#learn-from-mistakes"></a></h2>
-<p>When a check failure, review finding, or mistake exposes missing, ambiguous, or wrong guidance in <code>AGENTS.md</code>, a skill, a prompt, or a doc, fix the general rule in the same pull request.</p>
+<p>When a check fails, a reviewer raises a finding, or you notice a mistake in your own work, fix it, then ask what led you to it. If <code>AGENTS.md</code>, a skill, its scripts or templates, a prompt, or a doc gave missing, ambiguous, or wrong guidance, correct that guidance in the same pull request, stating the general rule rather than the incident. Never weaken a quality gate instead.</p>
 </div>
 <div class="section level2">
 <h2 id="pull-requests">Pull requests<a class="anchor" aria-label="anchor" href="#pull-requests"></a></h2>
+<p>Follow these rules without relying on any instructions outside this repository:</p>
 <ul><li><p>Write every commit message and PR title as a Conventional Commit, <code>type(scope): description</code>, lowercase and imperative, with an allowed type (<code>build</code>, <code>chore</code>, <code>ci</code>, <code>docs</code>, <code>feat</code>, <code>fix</code>, <code>perf</code>, <code>refactor</code>, <code>revert</code>, <code>style</code>, <code>test</code>). Keep the PR title and body in sync with the net diff.</p></li>
 <li><p>Open every PR ready for review with <code>gh pr create</code>, never as a draft.</p></li>
 <li><p>Never add agent or tool attribution to commits, PRs, or comments.</p></li>
 <li><p>After opening or pushing, wait for hosted CI to finish. Inspect failed jobs, fix the cause, run the local checks (<code>make check</code> and <code>make hooks</code>), push, and repeat. Skipped, queued, or failing required checks are not success.</p></li>
 <li><p>If an automatic AI review (Codex, for the owner) runs on the PR, wait for its result instead of requesting one. Fix merited findings, reply to and resolve addressed threads, and continue until the review approves the current head with no unresolved findings; if Codex chooses not to re-review a small follow-up push, an earlier Codex thumbs-up with no findings still counts. Never write <code>@codex</code> anywhere in a PR, even in backticks: it cancels the automatic review. Say “a Codex review request” instead.</p></li>
 <li><p>If Codex reports exhausted usage, leave the PR open and report it; no other reviewer or silence counts as approval. Once usage refreshes, comment <code>@codex review</code> once; only this case needs the comment.</p></li>
-<li><p>Recheck the current head, threads, and checks immediately before squash-merging, and never bypass branch protections. Because only the repository owner can contribute, a coding agent may use admin privileges to squash-merge when GitHub’s required human approval is the only remaining blocker. Never use admin privileges to bypass builds or Codex approval.</p></li>
+<li><p>Once CI is green and the review gate is met, squash-merge, then verify the merged state. Recheck the head, threads, and checks immediately before merging, and never bypass branch protections. Because only the repository owner can contribute, a coding agent may use admin privileges to squash-merge when GitHub’s required human approval is the only remaining blocker. Never use admin privileges to bypass builds or Codex approval.</p></li>
 <li><p>Update a PR branch from <code>main</code> only to resolve conflicts or pick up a change the PR depends on, never just to bring it up to date.</p></li>
 <li><p>Report local validation, hosted CI, review, and merge state separately. If an external blocker stops completion, leave the PR open and say so.</p></li>
 </ul></div>
