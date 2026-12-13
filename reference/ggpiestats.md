@@ -195,10 +195,10 @@ ggpiestats(
   Any `{ggplot2}` theme (e.g.,
   [`ggplot2::theme_bw()`](https://ggplot2.tidyverse.org/reference/ggtheme.html))
   or theme from an extension package (e.g.,
-  [`ggthemes::theme_fivethirtyeight()`](https://jrnold.github.io/ggthemes/reference/theme_fivethirtyeight.html))
-  can be used. Note that some themes remove plot details. For example,
-  [`ggthemes::theme_fivethirtyeight()`](https://jrnold.github.io/ggthemes/reference/theme_fivethirtyeight.html)
-  removes the secondary Y-axis, which
+  `ggthemes::theme_fivethirtyeight()`) can be used. Note that some
+  themes remove plot details. For example,
+  `ggthemes::theme_fivethirtyeight()` removes the secondary Y-axis,
+  which
   [`ggbetweenstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggbetweenstats.md)
   uses to show details about pairwise comparisons.
 
@@ -244,8 +244,8 @@ For details, see:
 ## Pairwise comparisons
 
 When there is a two-way table, `x` has more than two levels, and
-`paired = FALSE`, pairwise contingency table analyses (Fisher's exact
-tests) are computed using
+`paired = FALSE`, pairwise contingency table analyses (Pearson's
+chi-squared tests) are computed using
 [`statsExpressions::pairwise_contingency_table()`](https://www.indrapatil.com/statsExpressions/reference/pairwise_contingency_table.html).
 These results are **not** displayed in the plot: unlike the brackets in
 box/violin plots, pie and bar charts (which are designed to stay

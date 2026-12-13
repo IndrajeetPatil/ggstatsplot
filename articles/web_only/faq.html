@@ -62,7 +62,7 @@
 
     <a class="navbar-brand me-2" href="../../index.html">ggstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -162,27 +162,19 @@ controlled separately by the <code>bf.message</code> argument. Set it to
 <div class="section level3">
 <h3 id="missing-subtitle">Why do I get only the plot but not the subtitle/caption?<a class="anchor" aria-label="anchor" href="#missing-subtitle"></a>
 </h3>
-<p>In order to prevent the entire plotting function from failing when
-statistical analysis fails, functions in <a href="https://www.indrapatil.com/ggstatsplot/">ggstatsplot</a>
-default to first attempting to run the analysis and if they fail, then
-return empty (<code>NULL</code>) subtitle/caption. In such cases, if you
-wish to diagnose why the analysis is failing, you will have to do so
-using the underlying function used to carry out statistical
-analysis.</p>
+<p>So that a failed statistical analysis does not prevent the plot from
+being drawn, functions in <a href="https://www.indrapatil.com/ggstatsplot/">ggstatsplot</a> catch the error,
+draw the plot without the subtitle or caption, and emit a warning that
+includes the underlying error. Read that warning to diagnose why the
+analysis failed.</p>
 <p>For example, the following returns only the plot but not the
 statistical details in a subtitle or caption, because the outcome is
-constant within each group.</p>
+constant within each group. The warning shows the error from the
+underlying test.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"b"</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../../reference/ggbetweenstats.html">ggbetweenstats</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span></code></pre></div>
 <p><img src="faq_files/figure-html/null_subtitle-1.png" class="r-plt" alt="" width="100%"></p>
-<p>To see why the statistical analysis failed, you can look at the error
-from the underlying function:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.indrapatil.com/statsExpressions/" class="external-link">statsExpressions</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://www.indrapatil.com/statsExpressions/reference/two_sample_test.html" class="external-link">two_sample_test</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `t.test.default()`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> data are essentially constant</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="which-test">What statistical test was carried out?<a class="anchor" aria-label="anchor" href="#which-test"></a>
@@ -206,7 +198,7 @@ caption, but you can get back the underlying data frames with the
 reference</a> for the returned components and grouped outputs.
 <code><a href="../../reference/ggcorrmat.html">ggcorrmat()</a></code> does not retain these data frames; use
 <code><a href="https://easystats.github.io/correlation/reference/correlation.html" class="external-link">correlation::correlation()</a></code> for its statistical results.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/ggbetweenstats.html">ggbetweenstats</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="va">cyl</span>, <span class="va">wt</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># data frame with results from pairwise comparisons</span></span>
@@ -256,7 +248,7 @@ complete cases.</li>
 <li>In <code>grouped_</code> functions, rows with missing values in
 <code>grouping.var</code> are dropped.</li>
 </ul>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># 5 of the 93 subjects in `bugs_long` have a missing value, so n_pairs = 88</span></span>
 <span><span class="fu"><a href="../../reference/ggwithinstats.html">ggwithinstats</a></span><span class="op">(</span><span class="va">bugs_long</span>, <span class="va">condition</span>, <span class="va">desire</span>, subject.id <span class="op">=</span> <span class="va">subject</span><span class="op">)</span></span></code></pre></div>
 <p><img src="faq_files/figure-html/missing_values-1.png" class="r-plt" alt="" width="100%"></p>
@@ -299,7 +291,7 @@ as a non-parametric correlation test.</p>
 <a href="https://www.indrapatil.com/statsExpressions/" class="external-link">statsExpressions</a> to create custom expressions to display
 in the plot. But be forewarned that the expression building function in
 <a href="https://www.indrapatil.com/statsExpressions/" class="external-link">statsExpressions</a> is not stable yet.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/correlation/" class="external-link">correlation</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.indrapatil.com/statsExpressions/" class="external-link">statsExpressions</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
@@ -345,7 +337,7 @@ subtitle. In that case, you can extract the expression and copy-paste
 only the part you wish to include. For example, here only the statistic
 and <em>p</em>-value are included. This example explicitly requests the
 equal-variance ANOVA used in the custom label:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.indrapatil.com/statsExpressions/" class="external-link">statsExpressions</a></span><span class="op">)</span></span>
 <span></span>
@@ -374,7 +366,7 @@ equal-variance ANOVA used in the custom label:</p>
 subtitle (and, when Bayes Factor is shown, as a caption). You can
 restyle and reposition them using <code><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme()</a></code> via the
 <code>ggplot.component</code> argument:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../../reference/ggbetweenstats.html">ggbetweenstats</a></span><span class="op">(</span></span>
@@ -394,7 +386,7 @@ restyle and reposition them using <code><a href="https://ggplot2.tidyverse.org/r
 <p>Increase the number of digits with the <code>digits</code> argument.
 Note that very small <em>p</em>-values can still be shown in scientific
 notation if they would otherwise be rounded to zero.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-forge.r-project.org/projects/psychor/" class="external-link">WRS2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../../reference/ggwithinstats.html">ggwithinstats</a></span><span class="op">(</span></span>
@@ -420,7 +412,7 @@ notation if they would otherwise be rounded to zero.</p>
 comparisons. But what if I am only interested in just one particular
 comparison?</p>
 <p>Here is a workaround using <a href="https://const-ae.github.io/ggsignif/" class="external-link">ggsignif</a>:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://const-ae.github.io/ggsignif/" class="external-link">ggsignif</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../../reference/ggbetweenstats.html">ggbetweenstats</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="va">cyl</span>, <span class="va">wt</span>, pairwise.display <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -434,7 +426,7 @@ comparison?</p>
 <em>p</em>-values or logged Bayes Factor values for pairwise
 comparisons. But what if you wish to adopt different annotation labels,
 such as asterisks? You will have to customize them yourself:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://const-ae.github.io/ggsignif/" class="external-link">ggsignif</a></span><span class="op">)</span></span>
 <span></span>
@@ -501,7 +493,7 @@ Leave enough room above the data to show them.</li>
 </ul>
 <p>The fix is to replace <code>scale_y_continuous(limits = ...)</code>
 with <code>coord_cartesian(ylim = ...)</code>:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../../reference/ggbetweenstats.html">ggbetweenstats</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="va">cyl</span>, <span class="va">wt</span><span class="op">)</span> <span class="op">+</span></span>
@@ -522,7 +514,7 @@ to choose any discrete palette from <a href="https://emilhvitfeldt.github.io/pal
 <code>"package::palette"</code> format. Run
 <code>View(paletteer::palettes_d_names)</code> to see all available
 palettes.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/ggbetweenstats.html">ggbetweenstats</a></span><span class="op">(</span></span>
 <span>  <span class="va">mtcars</span>,</span>
 <span>  <span class="va">cyl</span>,</span>
@@ -540,7 +532,7 @@ arguments (or <code>colors</code> in <code><a href="../../reference/ggcorrmat.ht
 instead.</p>
 <p>If none of the palettes suit you, specify the colors manually with
 the usual <a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a> scales:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../../reference/ggbarstats.html">ggbarstats</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="va">am</span>, <span class="va">cyl</span>, results.subtitle <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
@@ -556,7 +548,7 @@ displayed. You can remove it by setting transparency
 (<code>alpha</code>) for that layer to 0 via the corresponding
 <code>*.args</code> argument. For example, to remove the points from a
 <code><a href="../../reference/ggwithinstats.html">ggwithinstats()</a></code> plot:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/ggwithinstats.html">ggwithinstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">bugs_long</span>,</span>
 <span>  x <span class="op">=</span> <span class="va">condition</span>,</span>
@@ -588,7 +580,7 @@ plots. To modify each of the individual plots, use the
 <code>ggplot.component</code> argument (present in all functions except
 <code><a href="../../reference/ggcoefstats.html">ggcoefstats()</a></code>). For example, this gives all plots the same
 color scale and Y-axis range:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../../reference/grouped_ggbetweenstats.html">grouped_ggbetweenstats</a></span><span class="op">(</span></span>
@@ -612,7 +604,7 @@ color scale and Y-axis range:</p>
 <p>Alternatively, <a href="https://patchwork.data-imaginist.com" class="external-link">patchwork</a>’s <code>&amp;</code> operator
 applies a <a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a> component to all plots in a
 <code>grouped_</code> output:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/grouped_ggbetweenstats.html">grouped_ggbetweenstats</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="va">cyl</span>, <span class="va">wt</span>, grouping.var <span class="op">=</span> <span class="va">am</span><span class="op">)</span> <span class="op">&amp;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>angle <span class="op">=</span> <span class="fl">90</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -634,7 +626,7 @@ recipe</a>).</p>
 <p>Given that all functions in <a href="https://www.indrapatil.com/ggstatsplot/">ggstatsplot</a> use tidy
 evaluation, running these functions in a <code>for</code> loop requires
 minor adjustment to how inputs are entered:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">col.name</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="va">plot_list</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
@@ -655,7 +647,7 @@ solution</a>.</p>
 <p>This solution would work for <code>x</code> and <code>y</code>
 arguments, but not for the <code>grouping.var</code> argument, which
 first needs to be converted to a symbol:</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">movies_long</span>, <span class="va">genre</span> <span class="op">==</span> <span class="st">"Comedy"</span> <span class="op">|</span> <span class="va">genre</span> <span class="op">==</span> <span class="st">"Drama"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../../reference/grouped_ggscatterstats.html">grouped_ggscatterstats</a></span><span class="op">(</span></span>

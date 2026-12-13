@@ -1,5 +1,24 @@
 # Changelog
 
+## ggstatsplot 1.1.4.9000
+
+### MINOR CHANGES
+
+- Pairwise comparisons in
+  [`ggpiestats()`](https://www.indrapatil.com/ggstatsplot/reference/ggpiestats.md)
+  and
+  [`ggbarstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggbarstats.md)
+  now use Pearson’s chi-squared tests instead of Fisher’s exact tests,
+  following
+  [statsExpressions](https://www.indrapatil.com/statsExpressions/).
+  Fisher’s exact test failed for many moderately large tables, so their
+  pairwise comparisons were silently missing.
+
+- When a statistical test or other plot component fails, the plotting
+  functions now warn with the underlying error instead of silently
+  omitting the results from the plot
+  ([\#1207](https://github.com/IndrajeetPatil/ggstatsplot/issues/1207)).
+
 ## ggstatsplot 1.1.4
 
 CRAN release: 2026-10-22

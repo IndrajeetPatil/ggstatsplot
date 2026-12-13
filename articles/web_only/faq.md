@@ -28,32 +28,22 @@ Your own `subtitle` text is used only when `results.subtitle = FALSE`.
 
 ### Why do I get only the plot but not the subtitle/caption?
 
-In order to prevent the entire plotting function from failing when
-statistical analysis fails, functions in
-[ggstatsplot](https://www.indrapatil.com/ggstatsplot/) default to first
-attempting to run the analysis and if they fail, then return empty
-(`NULL`) subtitle/caption. In such cases, if you wish to diagnose why
-the analysis is failing, you will have to do so using the underlying
-function used to carry out statistical analysis.
+So that a failed statistical analysis does not prevent the plot from
+being drawn, functions in
+[ggstatsplot](https://www.indrapatil.com/ggstatsplot/) catch the error,
+draw the plot without the subtitle or caption, and emit a warning that
+includes the underlying error. Read that warning to diagnose why the
+analysis failed.
 
 For example, the following returns only the plot but not the statistical
 details in a subtitle or caption, because the outcome is constant within
-each group.
+each group. The warning shows the error from the underlying test.
 
 \
 `df`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``x ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"a"``, ``"a"``, ``"b"``, ``"b"``)``, y ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``1``, ``2``, ``2``)``)`\
 [`ggbetweenstats`](https://www.indrapatil.com/ggstatsplot/reference/ggbetweenstats.md)`(``df``, ``x``, ``y``)`
 
 ![](faq_files/figure-html/null_subtitle-1.png)
-
-To see why the statistical analysis failed, you can look at the error
-from the underlying function:
-
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`statsExpressions`](https://www.indrapatil.com/statsExpressions/)`)`\
-[`two_sample_test`](https://www.indrapatil.com/statsExpressions/reference/two_sample_test.html)`(``df``, ``x``, ``y``)`\
-`#> ``Error```  in `t.test.default()`: ``\
-`#> ``!`` data are essentially constant`
 
 ### What statistical test was carried out?
 

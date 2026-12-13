@@ -34,7 +34,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,6 +87,14 @@
       <small>Source: <a href="https://github.com/IndrajeetPatil/ggstatsplot/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.4.9000" id="ggstatsplot-1149000">ggstatsplot 1.1.4.9000<a class="anchor" aria-label="anchor" href="#ggstatsplot-1149000"></a></h2>
+<div class="section level3">
+<h3 id="minor-changes-1-1-4-9000">MINOR CHANGES<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-4-9000"></a></h3>
+<ul><li><p>Pairwise comparisons in <code><a href="../reference/ggpiestats.html">ggpiestats()</a></code> and <code><a href="../reference/ggbarstats.html">ggbarstats()</a></code> now use Pearson’s chi-squared tests instead of Fisher’s exact tests, following <a href="https://www.indrapatil.com/statsExpressions/" class="external-link">statsExpressions</a>. Fisher’s exact test failed for many moderately large tables, so their pairwise comparisons were silently missing.</p></li>
+<li><p>When a statistical test or other plot component fails, the plotting functions now warn with the underlying error instead of silently omitting the results from the plot (<a href="https://github.com/IndrajeetPatil/ggstatsplot/issues/1207" class="external-link">#1207</a>).</p></li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.4" id="ggstatsplot-114">ggstatsplot 1.1.4<a class="anchor" aria-label="anchor" href="#ggstatsplot-114"></a></h2><p class="text-muted">CRAN release: 2026-10-22</p>
 <div class="section level3">
