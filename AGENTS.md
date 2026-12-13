@@ -141,16 +141,11 @@ workload catalogue, local execution, and interpretation of CodSpeed results.
 
 ## Learn from mistakes
 
-When a check fails, a reviewer raises a finding, or you notice a mistake in
-your own work, fix it, then ask what led you to it. If `AGENTS.md`, a skill,
-its scripts or templates, a prompt, or a doc gave missing, ambiguous, or
-wrong guidance, correct that guidance in the same pull request, stating the
-general rule rather than the incident. Never weaken a quality gate instead.
+When a check failure, review finding, or mistake exposes missing, ambiguous, or
+wrong guidance in `AGENTS.md`, a skill, a prompt, or a doc, fix the general rule
+in the same pull request.
 
 ## Pull requests
-
-Follow these rules without relying on any instructions outside this
-repository:
 
 - Write every commit message and PR title as a Conventional Commit,
   `type(scope): description`, lowercase and imperative, with an allowed type
@@ -178,10 +173,9 @@ repository:
   reviewer or silence counts as approval. Once usage refreshes, comment
   `@codex review` once; only this case needs the comment.
 
-- Once CI is green and the review gate is met, squash-merge, then verify the
-  merged state. Recheck the head, threads, and checks immediately before
-  merging, and never bypass branch protections. Because only the repository
-  owner can contribute, a coding agent may use admin privileges to
+- Recheck the current head, threads, and checks immediately before
+  squash-merging, and never bypass branch protections. Because only the
+  repository owner can contribute, a coding agent may use admin privileges to
   squash-merge when GitHub's required human approval is the only remaining
   blocker. Never use admin privileges to bypass builds or Codex approval.
 
