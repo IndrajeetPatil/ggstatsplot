@@ -1,6 +1,4 @@
 on:
-  push:
-    branches: [main, master]
   pull_request:
     branches: [main, master]
 
@@ -12,5 +10,7 @@ permissions:
 jobs:
   pkgdown-no-suggests:
     uses: IndrajeetPatil/workflows/.github/workflows/pkgdown.yaml@a3137dfd6b5a17e50c4f3a6a5f2432fde74da921 # v1.0.0
+    permissions:
+      contents: write # Required by called workflow's deploy job (skipped when no-suggests is true)
     with:
       no-suggests: true
