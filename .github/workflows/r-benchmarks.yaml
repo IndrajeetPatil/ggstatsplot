@@ -1,4 +1,4 @@
-name: Benchmarks
+name: R Benchmarks
 
 on:
   pull_request:
@@ -9,11 +9,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: benchmarks-${{ github.event.pull_request.number || github.run_id }}
+  group: r-benchmarks-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: false
 
 jobs:
-  benchmarks:
+  r-benchmarks:
     if: >-
       !github.event.pull_request.draft &&
       github.event.pull_request.head.repo.full_name == github.repository &&

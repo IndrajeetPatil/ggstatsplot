@@ -56,7 +56,7 @@ measures all targets in `codspeed.yml`.
 
 ## CI and interpretation
 
-- The `Benchmarks` caller uses `r-benchmarks.yaml` from
+- The `R Benchmarks` caller uses `r-benchmarks.yaml` from
   a pinned release of `IndrajeetPatil/workflows`.
 - The shared job uses Ubuntu 24.04, R 4.6.1, and one BLAS/OpenMP thread. It
   installs the checkout and hard dependencies, and records loaded package
