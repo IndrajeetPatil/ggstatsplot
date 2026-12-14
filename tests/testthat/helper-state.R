@@ -1,9 +1,11 @@
 testthat::set_state_inspector(function() {
+  env <- Sys.getenv()
   list(
     attached = search(),
     connections = nrow(showConnections()),
     cwd = getwd(),
-    envvars = Sys.getenv(),
+    # processx / rstan sets PROCESSX_NOTIFY_OLD_SIGCHLD for SIGCHLD interop
+    envvars = env[names(env) != "PROCESSX_NOTIFY_OLD_SIGCHLD"],
     libpaths = .libPaths(),
     locale = Sys.getlocale(),
     options = .Options,

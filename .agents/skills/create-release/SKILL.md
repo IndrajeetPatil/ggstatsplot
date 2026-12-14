@@ -63,7 +63,7 @@ then publish the GitHub Release from `main` only after CRAN acceptance.
    actionable review thread. After each fix, rerun the affected validation,
    commit and push it, and re-fetch the live thread and check state.
 
-9. Before submission, verify that `Benchmarks` ran successfully for the current
+9. Before submission, verify that `R Benchmarks` ran successfully for the current
    ready release PR head and uploaded its results. The caller selects same-repo
    `release-x.y.z` branches targeting `main` with `CRAN Release` in the title;
    ordinary PRs skip it. Follow `benchmarks/README.md` for measurement scope.

@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  deploy-seo-files:
+  seo-files:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     uses: IndrajeetPatil/workflows/.github/workflows/seo-files.yaml@0630c7942edbf03c78fa3d6c163eaec1244a0f97 # v3.0.1
     with:
