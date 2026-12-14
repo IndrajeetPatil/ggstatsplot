@@ -11,12 +11,16 @@ triage. Follow `AGENTS.md` throughout.
 ## 1. Gather open issues
 
 ```bash
-gh issue list --state open --json number,title,body,labels,comments,createdAt,updatedAt
-gh pr list --state open --json number,title,headRefName,body
+gh api --paginate 'repos/{owner}/{repo}/issues?state=open&per_page=100' \
+  --jq '.[] | select(.pull_request | not) | {number, title}'
+gh api --paginate 'repos/{owner}/{repo}/pulls?state=open&per_page=100' \
+  --jq '.[] | {number, title, head: .head.ref}'
 ```
 
-Inspect individual issues with `gh issue view <number> --comments` when more
-context is needed. Skip any issue that already has an open pull request
+Paginating ensures every open issue and pull request is checked rather than
+stopping at `gh`'s default 30-item limit. Inspect candidate issues with
+`gh issue view <number> --comments` when more context is needed. Skip any
+issue that already has an open pull request
 addressing it. If there are no open issues, or none that can be resolved
 without human triage, stop cleanly without changing files or opening a pull
 request.
