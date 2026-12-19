@@ -1,9 +1,12 @@
 on:
   # Safe here: triggers only on branches: [main] and checks out gh-pages only
   workflow_run: # zizmor: ignore[dangerous-triggers]
-    workflows: ["pkgdown"]
-    types: [completed]
-    branches: [main]
+    workflows:
+      - "pkgdown"
+    types:
+      - completed
+    branches:
+      - main
 
 name: Deploy SEO and agentic discovery files
 

@@ -33,6 +33,8 @@ README.html
 ^\.lintr$
 ^\.rumdl\.toml$
 ^\.rumdl_cache$
+^\.ryl\.toml$
+^\.ryl_cache$
 ^\.travis\.yml$
 ^\cache$
 ^_pkgdown\.yaml$
@@ -58,6 +60,7 @@ README.html
 ^revdep$
 ^robots\.txt$
 ^tests/manual$
+^tombi\.toml$
 publication/*
 references.bib
 tests\^spelling

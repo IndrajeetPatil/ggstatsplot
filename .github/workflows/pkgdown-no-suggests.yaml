@@ -1,6 +1,8 @@
 on:
   pull_request:
-    branches: [main, master]
+    branches:
+      - main
+      - master
 
 name: pkgdown-no-suggests
 

@@ -1,10 +1,15 @@
 on:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
   pull_request:
-    branches: [main, master]
+    branches:
+      - main
+      - master
   release:
-    types: [published]
+    types:
+      - published
   workflow_dispatch:
 
 name: pkgdown

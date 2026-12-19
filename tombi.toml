@@ -1,0 +1,13 @@
+# Tombi formats and lints the TOML files. It keeps any array whose last item
+# has a trailing comma expanded one item per line, and sorts keys and tables
+# where the file's JSON Schema defines an order.
+toml-version = "v1.0.0"
+
+[format.rules]
+# prek `update --freeze` writes one space before `# frozen:` comments.
+trailing-comment-space-width = 1
+
+[lint.rules]
+dotted-keys-out-of-order = "error"
+key-empty = "error"
+tables-out-of-order = "error"

@@ -1,0 +1,50 @@
+# ryl (Rust yamllint) lints YAML. Flow sequences and mappings are forbidden so
+# every list item and key sits on its own line.
+[files]
+yaml = [
+  "*.yaml",
+  "*.yml",
+]
+
+[lint]
+# Warnings fail the run like errors.
+strict = true
+
+[lint.rules]
+anchors = "enable"
+colons = "enable"
+commas = "enable"
+empty-lines = "enable"
+hyphens = "enable"
+indentation = "enable"
+key-duplicates = "enable"
+new-line-at-end-of-file = "enable"
+new-lines = "enable"
+octal-values = "enable"
+trailing-spaces = "enable"
+# Pinned SHAs, URLs, and shell commands cannot wrap.
+line-length = "disable"
+# Files are single documents without `---` or `...` markers.
+document-start = "disable"
+document-end = "disable"
+# Workflows quote strings only where YAML needs it, following GitHub's examples.
+quoted-strings = "disable"
+# Keys follow their schema's logical order, not the alphabet.
+key-ordering = "disable"
+
+[lint.rules.brackets]
+forbid = "non-empty"
+
+[lint.rules.braces]
+forbid = "non-empty"
+
+# Dependabot writes one space before `# vX.Y.Z` pin comments.
+[lint.rules.comments]
+min-spaces-from-content = 1
+
+[lint.rules.comments-indentation]
+level = "error"
+
+# GitHub Actions' `on:` key is not a boolean.
+[lint.rules.truthy]
+check-keys = false
