@@ -58,6 +58,7 @@ Temporary Items
 .claude/settings.local.json
 .httr-oauth
 .rumdl_cache
+.ryl_cache
 /Meta/
 /doc/
 CRAN-SUBMISSION

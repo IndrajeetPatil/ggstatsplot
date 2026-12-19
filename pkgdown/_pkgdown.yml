@@ -52,9 +52,12 @@ template:
       <meta name="citation_firstpage" content="3167" />
       <link rel="alternate" type="text/plain" href="/ggstatsplot/llms.txt" title="LLM-friendly documentation summary" />
   bslib:
-    base_font: { google: "Roboto" }
-    heading_font: { google: "Roboto" }
-    code_font: { google: "JetBrains Mono" }
+    base_font:
+      google: "Roboto"
+    heading_font:
+      google: "Roboto"
+    code_font:
+      google: "JetBrains Mono"
   opengraph:
     image:
       src: man/figures/card.png

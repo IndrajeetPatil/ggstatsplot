@@ -1,6 +1,10 @@
 # All available hooks: https://prek.j178.dev/builtin/
 minimum_prek_version = "0.5.12"
-default_install_hook_types = ["pre-commit", "pre-push", "commit-msg"]
+default_install_hook_types = [
+  "pre-commit",
+  "pre-push",
+  "commit-msg",
+]
 default_stages = ["pre-commit"]
 # Exclude auto-generated and snapshot files from all hooks
 exclude = '^(man/.*|tests/testthat/_snaps/.*|README\.md)$'
@@ -90,7 +94,31 @@ rev = "33b50eb042bee26eac0ee96ad84aa9c1b4dccdd8" # frozen: v4.5.0
 [[repos.hooks]]
 id = "conventional-pre-commit"
 stages = ["commit-msg"]
-args = ["--strict", "--verbose"]
+args = [
+  "--strict",
+  "--verbose",
+]
+
+# Tombi formats and lints TOML and keeps arrays with a trailing comma one
+# item per line.
+[[repos]]
+repo = "https://github.com/tombi-toml/tombi-pre-commit"
+rev = "5cc0c4cc287dae6446dfa03319daaa93bce5568f" # frozen: v1.12.1
+
+[[repos.hooks]]
+id = "tombi-format"
+
+[[repos.hooks]]
+id = "tombi-lint"
+args = ["--error-on-warnings"]
+
+# ryl lints YAML and forbids flow sequences and mappings.
+[[repos]]
+repo = "https://github.com/owenlamont/ryl-pre-commit"
+rev = "60eaccd1b443ccc321b11acfb1ec44787d3ce72a" # frozen: v0.30.1
+
+[[repos.hooks]]
+id = "ryl-check"
 
 [[repos]]
 repo = "https://github.com/crate-ci/typos"

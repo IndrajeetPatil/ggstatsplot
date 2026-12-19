@@ -3,7 +3,6 @@ cache = false
 exclude = [
   "paper/**",
 ]
-force-exclude = true
 
 [per-file-ignores]
 "NEWS.md" = [
