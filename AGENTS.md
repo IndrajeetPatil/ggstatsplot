@@ -38,6 +38,11 @@ narrowest relevant test file first, for example
 `make document` only renders `README.Rmd`; it does not regenerate
 roxygen output.
 
+Lists sit one entry per line. Tombi (`tombi.toml`) formats TOML and
+keeps an array expanded when its last item has a trailing comma; ryl
+(`.ryl.toml`) forbids YAML flow sequences and mappings such as `[main]`
+or `{ google: ... }`. `make hooks` runs both.
+
 ## Versioning and changelog
 
 - Development versions use a fourth-component `.9000` suffix.

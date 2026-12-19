@@ -104,6 +104,7 @@
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">make</span> check</span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--check</span></span></code></pre></div>
 <p>If Air reports drift, run <code>air format .</code> and inspect the result. Run the narrowest relevant test file first, for example <code>Rscript -e 'testthat::test_local(filter = "ggbetweenstats")'</code>. <code>make document</code> only renders <code>README.Rmd</code>; it does not regenerate roxygen output.</p>
+<p>Lists sit one entry per line. Tombi (<code>tombi.toml</code>) formats TOML and keeps an array expanded when its last item has a trailing comma; ryl (<code>.ryl.toml</code>) forbids YAML flow sequences and mappings such as <code>[main]</code> or <code>{ google: ... }</code>. <code>make hooks</code> runs both.</p>
 </div>
 <div class="section level2">
 <h2 id="versioning-and-changelog">Versioning and changelog<a class="anchor" aria-label="anchor" href="#versioning-and-changelog"></a></h2>
