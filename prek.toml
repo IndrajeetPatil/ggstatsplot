@@ -130,7 +130,7 @@ args = ["--force-exclude"]
 
 [[repos]]
 repo = "https://github.com/rvben/rumdl-pre-commit"
-rev = "0bed07a4161aeba394138efd3aa7ff0eb1e21e99" # frozen: v0.4.1
+rev = "14c1b1b7aa21245e09a6dc92288a975e2c26071b" # frozen: v0.4.2
 
 [[repos.hooks]]
 id = "rumdl-check"
