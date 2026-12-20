@@ -18,7 +18,11 @@ Workflows under `.github/workflows/` are thin callers of reusable workflows in
   `IndrajeetPatil/workflows` and keep this repository's caller compatible.
 
 - If a caller uses a public action directly, verify its latest stable release
-  and keep the repository's pinning convention.
+  and keep the repository's pinning convention. (Until a workflow uses an
+  action directly, this repository intentionally omits
+  `.github/workflows/actions.lock`, because `gh actions-lock` does not lock
+  reusable workflow calls and the shared workflows' actions are already locked
+  in `IndrajeetPatil/workflows`.)
 
 - Declare check-only packages as described in the `update-dependencies` skill,
   not in caller inputs.

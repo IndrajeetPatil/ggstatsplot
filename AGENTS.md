@@ -134,6 +134,10 @@ workflows; the `maintain-ci` skill covers changing them.
 - Pin every `IndrajeetPatil/workflows` reusable workflow call to the full commit
   SHA of a tagged release (`# vX.Y.Z`), with no `@main` or other unpinned
   exceptions.
+- Do not add `.github/workflows/actions.lock` or `gh-actions-lock` here: every
+  workflow only calls a reusable workflow in `IndrajeetPatil/workflows` and uses
+  no GitHub Actions directly, and `gh actions-lock` does not lock reusable
+  workflow calls (the underlying actions are locked in `IndrajeetPatil/workflows`).
 
 ## Benchmarks
 
