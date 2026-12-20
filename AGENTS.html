@@ -146,6 +146,7 @@
 <h2 id="continuous-integration">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration"></a></h2>
 <p>Workflows under <code>.github/workflows/</code> are thin callers of shared reusable workflows; the <code>maintain-ci</code> skill covers changing them.</p>
 <ul><li>Pin every <code>IndrajeetPatil/workflows</code> reusable workflow call to the full commit SHA of a tagged release (<code># vX.Y.Z</code>), with no <code>@main</code> or other unpinned exceptions.</li>
+<li>Do not add <code>.github/workflows/actions.lock</code> or <code>gh-actions-lock</code> here: every workflow only calls a reusable workflow in <code>IndrajeetPatil/workflows</code> and uses no GitHub Actions directly, and <code>gh actions-lock</code> does not lock reusable workflow calls (the underlying actions are locked in <code>IndrajeetPatil/workflows</code>).</li>
 </ul></div>
 <div class="section level2">
 <h2 id="benchmarks">Benchmarks<a class="anchor" aria-label="anchor" href="#benchmarks"></a></h2>
