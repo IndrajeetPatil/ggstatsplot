@@ -13,7 +13,7 @@ continuous (box/violin plots, scatterplots, histograms, dot plots,
 dot-and-whisker plots) or categorical (pie and bar charts) data. It supports
 the most common types of statistical tests: parametric, nonparametric,
 robust, and Bayesian versions of \emph{t}-test/ANOVA, correlation analyses,
-contingency table analysis, meta-analysis, and regression analyses.
+contingency table analysis, and regression analyses.
 }
 \details{
 The main functions are:

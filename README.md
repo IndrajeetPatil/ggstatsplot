@@ -95,7 +95,7 @@ file an issue on GitHub:
 | `ggcorrmat()` | **correlation matrices** | for correlations between multiple variables |
 | `ggpiestats()` | **pie charts** | for categorical data |
 | `ggbarstats()` | **bar charts** | for categorical data |
-| `ggcoefstats()` | **dot-and-whisker plots** | for regression models and meta-analysis |
+| `ggcoefstats()` | **dot-and-whisker plots** | for regression models |
 
 In addition to these basic plots, `{ggstatsplot}` also provides
 **`grouped_`** versions of all of these functions except `ggcoefstats()`
@@ -117,7 +117,6 @@ supported in this package-
 | `ggpiestats()`, `ggbarstats()` | Association between categorical variables | ✅ | ✅ | ❌ | ✅ |
 | `ggpiestats()`, `ggbarstats()` | Equal proportions for categorical variable levels | ✅ | ✅ | ❌ | ✅ |
 | `ggcoefstats()` | Regression model coefficients | ✅ | ✅ | ✅ | ✅ |
-| `ggcoefstats()` | Random-effects meta-analysis | ✅ | ❌ | ✅ | ✅ |
 
 ## Statistical reporting
 

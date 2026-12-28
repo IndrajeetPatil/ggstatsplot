@@ -1,5 +1,18 @@
 # ggstatsplot 1.1.4.9000
 
+## BREAKING CHANGES
+
+- `ggcoefstats()` no longer performs random-effects meta-analysis: the
+  `meta.analytic.effect`, `meta.type`, and `bf.message` arguments and the
+  `{metafor}`, `{metaplus}`, and `{metaBMA}` optional dependencies have been
+  removed. Rigorous meta-analysis requires dedicated modeling of
+  heterogeneity, moderators, publication bias, and forest-plot conventions that
+  went beyond a regression coefficient plot, making it an ill-fitted addition
+  to `ggcoefstats()`. Core regression and custom data-frame plotting remain
+  unchanged; users conducting meta-analyses should use dedicated packages such
+  as `{metafor}`, `{meta}`, or `{metaBMA}` (or `statsExpressions::meta_analysis()`
+  directly).
+
 ## MINOR CHANGES
 
 - Pairwise comparisons in `ggpiestats()` and `ggbarstats()` now use Pearson's

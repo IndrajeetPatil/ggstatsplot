@@ -9,7 +9,7 @@
 #' dot-and-whisker plots) or categorical (pie and bar charts) data. It supports
 #' the most common types of statistical tests: parametric, nonparametric,
 #' robust, and Bayesian versions of *t*-test/ANOVA, correlation analyses,
-#' contingency table analysis, meta-analysis, and regression analyses.
+#' contingency table analysis, and regression analyses.
 #'
 #' @details
 #'

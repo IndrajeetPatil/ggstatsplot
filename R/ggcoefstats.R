@@ -36,38 +36,20 @@
 #'   `estimate` (estimates of coefficients or other quantities of interest). A
 #'   `term` column (names of predictors) is recommended; if absent, terms are
 #'   named `term_1`, `term_2`, etc. Columns `conf.low` and `conf.high` are
-#'   needed for error bars, `statistic` and `p.value` for labels, and
-#'   `std.error` for meta-analysis.
+#'   needed for error bars, and `statistic` and `p.value` for labels.
 #' @param statistic Relevant statistic for the model (`"t"`, `"f"`, `"z"`, or
 #'   `"chi"`) in the label. Relevant only if `x` is a *data frame*; if it is
 #'   `NULL` (default), no labels are shown for data frames.
 #' @param effectsize.type Effect size for ANOVA-like objects, passed as the
 #'   `es_type` argument of [`parameters::model_parameters()`] (Default:
 #'   `"omega"`, the unbiased estimator).
-#' @param bf.message Logical that decides whether results from running a
-#'   Bayesian meta-analysis assuming that the effect size *d* varies across
-#'   studies with standard deviation *t* (i.e., a random-effects analysis)
-#'   are displayed in the caption. Relevant only if
-#'   `meta.analytic.effect = TRUE` and `meta.type = "parametric"` (Default:
-#'   `TRUE`).
-#' @param subtitle The text for the plot subtitle. Ignored if
-#'   `meta.analytic.effect = TRUE`.
+#' @param subtitle The text for the plot subtitle.
 #' @param caption The text for the plot caption. It will be replaced by model
-#'   fit indices (AIC and BIC), if available, or by the Bayesian meta-analysis
-#'   results (see `bf.message`).
+#'   fit indices (AIC and BIC), if available.
 #' @param xlab Label for `x` axis. If `NULL` (default), `"estimate"` is used.
 #' @param ylab Label for `y` axis. If `NULL` (default), `"term"` is used.
 #' @param conf.int Logical that decides whether to display confidence intervals
 #'   as error bars (Default: `TRUE`).
-#' @param meta.analytic.effect Logical that decides whether to display a
-#'   subtitle with results from a meta-analysis via linear (mixed-effects)
-#'   models (Default: `FALSE`). If `TRUE`, `subtitle` is ignored. This is mostly
-#'   relevant if a data frame with estimates and their standard errors is
-#'   entered.
-#' @param meta.type Type of statistics used to carry out random-effects
-#'   meta-analysis. If `"parametric"` (default), [`metafor::rma()`] will be
-#'   used. If `"robust"`, [`metaplus::metaplus()`] will be used. If `"bayes"`,
-#'   [`metaBMA::meta_random()`] will be used.
 #' @param exclude.intercept Logical that decides whether the intercept should be
 #'   excluded from the plot (Default: `FALSE`).
 #' @param errorbar.args A list of additional arguments passed to
@@ -95,20 +77,15 @@
 #'   [`parameters::model_parameters()`].
 #' @inheritParams ggbetweenstats
 #'
-#' @inheritSection statsExpressions::meta_analysis Random-effects meta-analysis
-#'
 #' @autoglobal
-#'
+
 #' @note
 #'
-#' 1. For meta-analysis, you will be asked to install the needed package
-#'   (`{metafor}`, `{metaplus}`, or `{metaBMA}`) if it is unavailable.
-#'
-#' 2. Rows with a missing `estimate` are always removed. If labels are
+#' 1. Rows with a missing `estimate` are always removed. If labels are
 #'   requested, rows where `statistic`, `std.error`, or `p.value` is missing
 #'   are kept but get no label.
 #'
-#' 3. New model classes are frequently added to `{easystats}` packages, so it
+#' 2. New model classes are frequently added to `{easystats}` packages, so it
 #'   can help to install their development versions with
 #'   `easystats::install_latest()`.
 #'
@@ -176,9 +153,6 @@ ggcoefstats <- function(
   digits = 2L,
   exclude.intercept = FALSE,
   effectsize.type = "omega",
-  meta.analytic.effect = FALSE,
-  meta.type = "parametric",
-  bf.message = TRUE,
   sort = "none",
   xlab = NULL,
   ylab = NULL,
@@ -278,26 +252,6 @@ ggcoefstats <- function(
     )
     caption <- .extract_expression(glance_df)
   }
-
-  # meta analysis -------------------------
-
-  # nocov start
-  if (meta.analytic.effect) {
-    meta.type <- extract_stats_type(meta.type)
-
-    subtitle_df <- meta_analysis(tidy_df, type = meta.type, digits = digits)
-    subtitle <- .extract_expression(subtitle_df)
-
-    if (meta.type == "parametric" && bf.message) {
-      caption_df <- suppressWarnings(meta_analysis(
-        tidy_df,
-        type = "bayes",
-        digits = digits
-      ))
-      caption <- .extract_expression(caption_df)
-    }
-  }
-  # nocov end
 
   # basic plot -------------------------
 
