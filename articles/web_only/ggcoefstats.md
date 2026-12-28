@@ -18,9 +18,8 @@ functions,
 [`ggcoefstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggcoefstats.md)
 does not have a `type` argument or a `grouped_` variant. Instead, it has
 model-specific controls such as `effectsize.type` (for ANOVA-type
-models), `meta.analytic.effect` and `meta.type` (for meta-analysis),
-`sort` (to order the terms by their estimates), and `only.significant`
-(to label only significant terms).
+models), `sort` (to order the terms by their estimates), and
+`only.significant` (to label only significant terms).
 
 In this vignette, we will see examples of how to use this function. We
 will try to cover as many classes of objects as possible. Unfortunately,
@@ -478,64 +477,6 @@ coefficients.
 `  plotgrid.args ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``nrow ``=`` ``1``)`\
 `)`
 
-## Meta-analysis
-
-In case the estimates you are displaying come from multiple studies, you
-can also use this function to carry out random-effects meta-analysis by
-setting `meta.analytic.effect = TRUE`. The type of meta-analysis is
-chosen with `meta.type` (`"parametric"`, `"robust"`, or `"bayes"`). The
-data frame you enter **must** contain the following two columns-
-
-- `estimate`: a column with the observed effect sizes or outcomes
-- `std.error`: a column with the corresponding standard errors
-
-An optional `term` column with names/identifiers annotates each
-study/effect.
-
-### parametric
-
-\
-[`library`](https://rdrr.io/r/base/library.html)`(``metaplus``)`\
-\
-`# renaming to what the function expects`\
-`df`` ``<-`` ``dplyr``::`[`rename`](https://dplyr.tidyverse.org/reference/rename.html)`(``mag``, estimate ``=`` ``yi``, std.error ``=`` ``sei``, term ``=`` ``study``)`\
-\
-[`ggcoefstats`](https://www.indrapatil.com/ggstatsplot/reference/ggcoefstats.md)`(`\
-`  x ``=`` ``df``,`\
-`  meta.analytic.effect ``=`` ``TRUE``,`\
-`  meta.type ``=`` ``"parametric"``,`\
-`  title ``=`` ``"parametric random-effects meta-analysis"`\
-`)`
-
-![](ggcoefstats_files/figure-html/meta1-1.png)
-
-### robust
-
-\
-[`ggcoefstats`](https://www.indrapatil.com/ggstatsplot/reference/ggcoefstats.md)`(`\
-`  x ``=`` ``df``,`\
-`  meta.analytic.effect ``=`` ``TRUE``,`\
-`  meta.type ``=`` ``"robust"``,`\
-`  title ``=`` ``"robust random-effects meta-analysis"`\
-`)`
-
-![](ggcoefstats_files/figure-html/meta2-1.png)
-
-### Bayesian
-
-\
-`# suppress Stan's divergent transitions warning (not under our control)`\
-[`suppressWarnings`](https://rdrr.io/r/base/warning.html)`(`\
-`  `[`ggcoefstats`](https://www.indrapatil.com/ggstatsplot/reference/ggcoefstats.md)`(`\
-`    x ``=`` ``df``,`\
-`    meta.analytic.effect ``=`` ``TRUE``,`\
-`    meta.type ``=`` ``"bayes"``,`\
-`    title ``=`` ``"Bayesian random-effects meta-analysis"`\
-`  ``)`\
-`)`
-
-![](ggcoefstats_files/figure-html/meta3-1.png)
-
 ## Data frames
 
 Sometimes you don’t have a model object but a custom data frame that you
@@ -544,25 +485,24 @@ it **must** contain an `estimate` column. The optional `term` column
 names the predictors; otherwise, names such as `term_1` are generated.
 See the [`x` argument in the function
 reference](https://www.indrapatil.com/ggstatsplot/reference/ggcoefstats.html#arguments)
-for the columns needed for confidence intervals, labels, and
-meta-analysis. Specify `statistic` (`"t"`, `"z"`, `"f"`, or `"chi"`) to
-display statistical labels for a data frame.
+for the columns needed for confidence intervals and labels. Specify
+`statistic` (`"t"`, `"z"`, `"f"`, or `"chi"`) to display statistical
+labels for a data frame.
 
 \
 `# let's create a data frame`\
 `df_full`` ``<-`` ``tibble``::`[`tribble`](https://tibble.tidyverse.org/reference/tribble.html)`(`\
 `  ``~``term``, ``~``statistic``, ``~``estimate``, ``~``std.error``, ``~``p.value``, ``~``df.error``,`\
-`  ``"study1"``, ``0.158``, ``0.0665``, ``0.778``, ``0.875``, ``5L``,`\
-`  ``"study2"``, ``1.33``, ``0.542``, ``0.280``, ``0.191``, ``10L``,`\
-`  ``"study3"``, ``1.24``, ``0.045``, ``0.030``, ``0.001``, ``12L``,`\
-`  ``"study4"``, ``0.156``, ``0.500``, ``0.708``, ``0.885``, ``8L``,`\
-`  ``"study5"``, ``0.33``, ``0.032``, ``0.280``, ``0.101``, ``2L``,`\
-`  ``"study6"``, ``1.04``, ``0.085``, ``0.030``, ``0.001``, ``3L`\
+`  ``"term1"``, ``0.158``, ``0.0665``, ``0.778``, ``0.875``, ``5L``,`\
+`  ``"term2"``, ``1.33``, ``0.542``, ``0.280``, ``0.191``, ``10L``,`\
+`  ``"term3"``, ``1.24``, ``0.045``, ``0.030``, ``0.001``, ``12L``,`\
+`  ``"term4"``, ``0.156``, ``0.500``, ``0.708``, ``0.885``, ``8L``,`\
+`  ``"term5"``, ``0.33``, ``0.032``, ``0.280``, ``0.101``, ``2L``,`\
+`  ``"term6"``, ``1.04``, ``0.085``, ``0.030``, ``0.001``, ``3L`\
 `)`\
 \
 [`ggcoefstats`](https://www.indrapatil.com/ggstatsplot/reference/ggcoefstats.md)`(`\
 `  x ``=`` ``df_full``,`\
-`  meta.analytic.effect ``=`` ``TRUE``,`\
 `  statistic ``=`` ``"t"``,`\
 `  palette ``=`` ``"LaCroixColoR::paired"`\
 `)`

@@ -28,7 +28,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "ggstatsplot",
-  "description": "Extension of ggplot2 that creates graphics with details from statistical tests included in the plots themselves. Supports parametric, nonparametric, robust, and Bayesian versions of t-test/ANOVA, correlation analyses, contingency table analysis, meta-analysis, and regression analyses.",
+  "description": "Extension of ggplot2 that creates graphics with details from statistical tests included in the plots themselves. Supports parametric, nonparametric, robust, and Bayesian versions of t-test/ANOVA, correlation analyses, contingency table analysis, and regression analyses.",
   "url": "https://www.indrapatil.com/ggstatsplot/",
   "codeRepository": "https://github.com/IndrajeetPatil/ggstatsplot",
   "programmingLanguage": {
@@ -145,10 +145,8 @@ from <code><a href="https://easystats.github.io/performance/reference/model_perf
 <code><a href="../../reference/ggcoefstats.html">ggcoefstats()</a></code> does not have a <code>type</code> argument or
 a <code>grouped_</code> variant. Instead, it has model-specific controls
 such as <code>effectsize.type</code> (for ANOVA-type models),
-<code>meta.analytic.effect</code> and <code>meta.type</code> (for
-meta-analysis), <code>sort</code> (to order the terms by their
-estimates), and <code>only.significant</code> (to label only significant
-terms).</p>
+<code>sort</code> (to order the terms by their estimates), and
+<code>only.significant</code> (to label only significant terms).</p>
 <p>In this vignette, we will see examples of how to use this function.
 We will try to cover as many classes of objects as possible.
 Unfortunately, there is no single dataset that will be helpful for
@@ -599,71 +597,6 @@ to plot the regression coefficients.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="meta-analysis">Meta-analysis<a class="anchor" aria-label="anchor" href="#meta-analysis"></a>
-</h2>
-<p>In case the estimates you are displaying come from multiple studies,
-you can also use this function to carry out random-effects meta-analysis
-by setting <code>meta.analytic.effect = TRUE</code>. The type of
-meta-analysis is chosen with <code>meta.type</code>
-(<code>"parametric"</code>, <code>"robust"</code>, or
-<code>"bayes"</code>). The data frame you enter <strong>must</strong>
-contain the following two columns-</p>
-<ul>
-<li>
-<code>estimate</code>: a column with the observed effect sizes or
-outcomes</li>
-<li>
-<code>std.error</code>: a column with the corresponding standard
-errors</li>
-</ul>
-<p>An optional <code>term</code> column with names/identifiers annotates
-each study/effect.</p>
-<div class="section level3">
-<h3 id="parametric">parametric<a class="anchor" aria-label="anchor" href="#parametric"></a>
-</h3>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">metaplus</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># renaming to what the function expects</span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">rename</a></span><span class="op">(</span><span class="va">mag</span>, estimate <span class="op">=</span> <span class="va">yi</span>, std.error <span class="op">=</span> <span class="va">sei</span>, term <span class="op">=</span> <span class="va">study</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="../../reference/ggcoefstats.html">ggcoefstats</a></span><span class="op">(</span></span>
-<span>  x <span class="op">=</span> <span class="va">df</span>,</span>
-<span>  meta.analytic.effect <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  meta.type <span class="op">=</span> <span class="st">"parametric"</span>,</span>
-<span>  title <span class="op">=</span> <span class="st">"parametric random-effects meta-analysis"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p><img src="ggcoefstats_files/figure-html/meta1-1.png" class="r-plt" alt="" width="100%"></p>
-</div>
-<div class="section level3">
-<h3 id="robust">robust<a class="anchor" aria-label="anchor" href="#robust"></a>
-</h3>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../../reference/ggcoefstats.html">ggcoefstats</a></span><span class="op">(</span></span>
-<span>  x <span class="op">=</span> <span class="va">df</span>,</span>
-<span>  meta.analytic.effect <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  meta.type <span class="op">=</span> <span class="st">"robust"</span>,</span>
-<span>  title <span class="op">=</span> <span class="st">"robust random-effects meta-analysis"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p><img src="ggcoefstats_files/figure-html/meta2-1.png" class="r-plt" alt="" width="100%"></p>
-</div>
-<div class="section level3">
-<h3 id="bayesian">Bayesian<a class="anchor" aria-label="anchor" href="#bayesian"></a>
-</h3>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># suppress Stan's divergent transitions warning (not under our control)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/warning.html" class="external-link">suppressWarnings</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="../../reference/ggcoefstats.html">ggcoefstats</a></span><span class="op">(</span></span>
-<span>    x <span class="op">=</span> <span class="va">df</span>,</span>
-<span>    meta.analytic.effect <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>    meta.type <span class="op">=</span> <span class="st">"bayes"</span>,</span>
-<span>    title <span class="op">=</span> <span class="st">"Bayesian random-effects meta-analysis"</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p><img src="ggcoefstats_files/figure-html/meta3-1.png" class="r-plt" alt="" width="100%"></p>
-</div>
-</div>
-<div class="section level2">
 <h2 id="data-frames">Data frames<a class="anchor" aria-label="anchor" href="#data-frames"></a>
 </h2>
 <p>Sometimes you don’t have a model object but a custom data frame that
@@ -672,25 +605,23 @@ plotted, it <strong>must</strong> contain an <code>estimate</code>
 column. The optional <code>term</code> column names the predictors;
 otherwise, names such as <code>term_1</code> are generated. See the <a href="../../reference/ggcoefstats.html#arguments"><code>x</code>
 argument in the function reference</a> for the columns needed for
-confidence intervals, labels, and meta-analysis. Specify
-<code>statistic</code> (<code>"t"</code>, <code>"z"</code>,
-<code>"f"</code>, or <code>"chi"</code>) to display statistical labels
-for a data frame.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+confidence intervals and labels. Specify <code>statistic</code>
+(<code>"t"</code>, <code>"z"</code>, <code>"f"</code>, or
+<code>"chi"</code>) to display statistical labels for a data frame.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># let's create a data frame</span></span>
 <span><span class="va">df_full</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">term</span>, <span class="op">~</span><span class="va">statistic</span>, <span class="op">~</span><span class="va">estimate</span>, <span class="op">~</span><span class="va">std.error</span>, <span class="op">~</span><span class="va">p.value</span>, <span class="op">~</span><span class="va">df.error</span>,</span>
-<span>  <span class="st">"study1"</span>, <span class="fl">0.158</span>, <span class="fl">0.0665</span>, <span class="fl">0.778</span>, <span class="fl">0.875</span>, <span class="fl">5L</span>,</span>
-<span>  <span class="st">"study2"</span>, <span class="fl">1.33</span>, <span class="fl">0.542</span>, <span class="fl">0.280</span>, <span class="fl">0.191</span>, <span class="fl">10L</span>,</span>
-<span>  <span class="st">"study3"</span>, <span class="fl">1.24</span>, <span class="fl">0.045</span>, <span class="fl">0.030</span>, <span class="fl">0.001</span>, <span class="fl">12L</span>,</span>
-<span>  <span class="st">"study4"</span>, <span class="fl">0.156</span>, <span class="fl">0.500</span>, <span class="fl">0.708</span>, <span class="fl">0.885</span>, <span class="fl">8L</span>,</span>
-<span>  <span class="st">"study5"</span>, <span class="fl">0.33</span>, <span class="fl">0.032</span>, <span class="fl">0.280</span>, <span class="fl">0.101</span>, <span class="fl">2L</span>,</span>
-<span>  <span class="st">"study6"</span>, <span class="fl">1.04</span>, <span class="fl">0.085</span>, <span class="fl">0.030</span>, <span class="fl">0.001</span>, <span class="fl">3L</span></span>
+<span>  <span class="st">"term1"</span>, <span class="fl">0.158</span>, <span class="fl">0.0665</span>, <span class="fl">0.778</span>, <span class="fl">0.875</span>, <span class="fl">5L</span>,</span>
+<span>  <span class="st">"term2"</span>, <span class="fl">1.33</span>, <span class="fl">0.542</span>, <span class="fl">0.280</span>, <span class="fl">0.191</span>, <span class="fl">10L</span>,</span>
+<span>  <span class="st">"term3"</span>, <span class="fl">1.24</span>, <span class="fl">0.045</span>, <span class="fl">0.030</span>, <span class="fl">0.001</span>, <span class="fl">12L</span>,</span>
+<span>  <span class="st">"term4"</span>, <span class="fl">0.156</span>, <span class="fl">0.500</span>, <span class="fl">0.708</span>, <span class="fl">0.885</span>, <span class="fl">8L</span>,</span>
+<span>  <span class="st">"term5"</span>, <span class="fl">0.33</span>, <span class="fl">0.032</span>, <span class="fl">0.280</span>, <span class="fl">0.101</span>, <span class="fl">2L</span>,</span>
+<span>  <span class="st">"term6"</span>, <span class="fl">1.04</span>, <span class="fl">0.085</span>, <span class="fl">0.030</span>, <span class="fl">0.001</span>, <span class="fl">3L</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../../reference/ggcoefstats.html">ggcoefstats</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="va">df_full</span>,</span>
-<span>  meta.analytic.effect <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  statistic <span class="op">=</span> <span class="st">"t"</span>,</span>
 <span>  palette <span class="op">=</span> <span class="st">"LaCroixColoR::paired"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -707,7 +638,7 @@ AIC and BIC). That said, if you only need these data frames, it is
 preferable to use the underlying functions
 (<code><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">parameters::model_parameters()</a></code> and
 <code><a href="https://easystats.github.io/performance/reference/model_performance.html" class="external-link">performance::model_performance()</a></code>) directly.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># data</span></span>
 <span><span class="va">DNase1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">DNase</span>, <span class="va">Run</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>

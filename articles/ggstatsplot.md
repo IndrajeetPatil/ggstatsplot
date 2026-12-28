@@ -129,11 +129,10 @@ narrative provides interpretative context for the reported statistics.
 This package is an ambitious, ongoing, and long-term project. It
 currently supports common statistical tests (parametric, non-parametric,
 robust, or Bayesian *t*-test, one-way ANOVA, contingency table analysis,
-correlation analysis, meta-analysis, regression analyses, etc.) and
-corresponding visualizations (box/violin plot, scatter plot,
-dot-and-whisker plot, pie chart, bar chart, etc.). It will continue
-expanding to support an increasing collection of statistical analyses
-and visualizations.
+correlation analysis, regression analyses, etc.) and corresponding
+visualizations (box/violin plot, scatter plot, dot-and-whisker plot, pie
+chart, bar chart, etc.). It will continue expanding to support an
+increasing collection of statistical analyses and visualizations.
 
 ## Learn More
 

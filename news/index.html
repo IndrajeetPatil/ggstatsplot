@@ -10,7 +10,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "ggstatsplot",
-  "description": "Extension of ggplot2 that creates graphics with details from statistical tests included in the plots themselves. Supports parametric, nonparametric, robust, and Bayesian versions of t-test/ANOVA, correlation analyses, contingency table analysis, meta-analysis, and regression analyses.",
+  "description": "Extension of ggplot2 that creates graphics with details from statistical tests included in the plots themselves. Supports parametric, nonparametric, robust, and Bayesian versions of t-test/ANOVA, correlation analyses, contingency table analysis, and regression analyses.",
   "url": "https://www.indrapatil.com/ggstatsplot/",
   "codeRepository": "https://github.com/IndrajeetPatil/ggstatsplot",
   "programmingLanguage": {
@@ -89,6 +89,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.4.9000" id="ggstatsplot-1149000">ggstatsplot 1.1.4.9000<a class="anchor" aria-label="anchor" href="#ggstatsplot-1149000"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-1-1-4-9000">BREAKING CHANGES<a class="anchor" aria-label="anchor" href="#breaking-changes-1-1-4-9000"></a></h3>
+<ul><li>
+<code><a href="../reference/ggcoefstats.html">ggcoefstats()</a></code> no longer performs random-effects meta-analysis: the <code>meta.analytic.effect</code>, <code>meta.type</code>, and <code>bf.message</code> arguments and the <a href="https://www.metafor-project.org" class="external-link">metafor</a>, <code>{metaplus}</code>, and <a href="https://github.com/danheck/metaBMA" class="external-link">metaBMA</a> optional dependencies have been removed. Rigorous meta-analysis requires dedicated modeling of heterogeneity, moderators, publication bias, and forest-plot conventions that went beyond a regression coefficient plot, making it an ill-fitted addition to <code><a href="../reference/ggcoefstats.html">ggcoefstats()</a></code>. Core regression and custom data-frame plotting remain unchanged; users conducting meta-analyses should use dedicated packages such as <a href="https://www.metafor-project.org" class="external-link">metafor</a>, <a href="https://github.com/guido-s/meta/" class="external-link">meta</a>, or <a href="https://github.com/danheck/metaBMA" class="external-link">metaBMA</a> (or <code><a href="https://www.indrapatil.com/statsExpressions/reference/meta_analysis.html" class="external-link">statsExpressions::meta_analysis()</a></code> directly).</li>
+</ul></div>
 <div class="section level3">
 <h3 id="minor-changes-1-1-4-9000">MINOR CHANGES<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-4-9000"></a></h3>
 <ul><li><p>Pairwise comparisons in <code><a href="../reference/ggpiestats.html">ggpiestats()</a></code> and <code><a href="../reference/ggbarstats.html">ggbarstats()</a></code> now use Pearson’s chi-squared tests instead of Fisher’s exact tests, following <a href="https://www.indrapatil.com/statsExpressions/" class="external-link">statsExpressions</a>. Fisher’s exact test failed for many moderately large tables, so their pairwise comparisons were silently missing.</p></li>

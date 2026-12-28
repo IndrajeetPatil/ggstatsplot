@@ -2,6 +2,26 @@
 
 ## ggstatsplot 1.1.4.9000
 
+### BREAKING CHANGES
+
+- [`ggcoefstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggcoefstats.md)
+  no longer performs random-effects meta-analysis: the
+  `meta.analytic.effect`, `meta.type`, and `bf.message` arguments and
+  the [metafor](https://www.metafor-project.org), `{metaplus}`, and
+  [metaBMA](https://github.com/danheck/metaBMA) optional dependencies
+  have been removed. Rigorous meta-analysis requires dedicated modeling
+  of heterogeneity, moderators, publication bias, and forest-plot
+  conventions that went beyond a regression coefficient plot, making it
+  an ill-fitted addition to
+  [`ggcoefstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggcoefstats.md).
+  Core regression and custom data-frame plotting remain unchanged; users
+  conducting meta-analyses should use dedicated packages such as
+  [metafor](https://www.metafor-project.org),
+  [meta](https://github.com/guido-s/meta/), or
+  [metaBMA](https://github.com/danheck/metaBMA) (or
+  [`statsExpressions::meta_analysis()`](https://www.indrapatil.com/statsExpressions/reference/meta_analysis.html)
+  directly).
+
 ### MINOR CHANGES
 
 - Pairwise comparisons in

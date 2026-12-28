@@ -33,9 +33,6 @@ ggcoefstats(
   digits = 2L,
   exclude.intercept = FALSE,
   effectsize.type = "omega",
-  meta.analytic.effect = FALSE,
-  meta.type = "parametric",
-  bf.message = TRUE,
   sort = "none",
   xlab = NULL,
   ylab = NULL,
@@ -68,8 +65,8 @@ ggcoefstats(
   named `estimate` (estimates of coefficients or other quantities of
   interest). A `term` column (names of predictors) is recommended; if
   absent, terms are named `term_1`, `term_2`, etc. Columns `conf.low`
-  and `conf.high` are needed for error bars, `statistic` and `p.value`
-  for labels, and `std.error` for meta-analysis.
+  and `conf.high` are needed for error bars, and `statistic` and
+  `p.value` for labels.
 
 - statistic:
 
@@ -108,33 +105,6 @@ ggcoefstats(
   [`parameters::model_parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html)
   (Default: `"omega"`, the unbiased estimator).
 
-- meta.analytic.effect:
-
-  Logical that decides whether to display a subtitle with results from a
-  meta-analysis via linear (mixed-effects) models (Default: `FALSE`). If
-  `TRUE`, `subtitle` is ignored. This is mostly relevant if a data frame
-  with estimates and their standard errors is entered.
-
-- meta.type:
-
-  Type of statistics used to carry out random-effects meta-analysis. If
-  `"parametric"` (default),
-  [`metafor::rma()`](https://wviechtb.github.io/metafor/reference/rma.uni.html)
-  will be used. If `"robust"`,
-  [`metaplus::metaplus()`](https://rdrr.io/pkg/metaplus/man/metaplus.html)
-  will be used. If `"bayes"`,
-  [`metaBMA::meta_random()`](https://danheck.github.io/metaBMA/reference/meta_random.html)
-  will be used.
-
-- bf.message:
-
-  Logical that decides whether results from running a Bayesian
-  meta-analysis assuming that the effect size *d* varies across studies
-  with standard deviation *t* (i.e., a random-effects analysis) are
-  displayed in the caption. Relevant only if
-  `meta.analytic.effect = TRUE` and `meta.type = "parametric"` (Default:
-  `TRUE`).
-
 - sort:
 
   If `"none"` (default), do not sort; if `"ascending"` or
@@ -155,14 +125,12 @@ ggcoefstats(
 
 - subtitle:
 
-  The text for the plot subtitle. Ignored if
-  `meta.analytic.effect = TRUE`.
+  The text for the plot subtitle.
 
 - caption:
 
   The text for the plot caption. It will be replaced by model fit
-  indices (AIC and BIC), if available, or by the Bayesian meta-analysis
-  results (see `bf.message`).
+  indices (AIC and BIC), if available.
 
 - only.significant:
 
@@ -246,14 +214,11 @@ For details, see:
 
 ## Note
 
-1.  For meta-analysis, you will be asked to install the needed package
-    (`{metafor}`, `{metaplus}`, or `{metaBMA}`) if it is unavailable.
-
-2.  Rows with a missing `estimate` are always removed. If labels are
+1.  Rows with a missing `estimate` are always removed. If labels are
     requested, rows where `statistic`, `std.error`, or `p.value` is
     missing are kept but get no label.
 
-3.  New model classes are frequently added to `{easystats}` packages, so
+2.  New model classes are frequently added to `{easystats}` packages, so
     it can help to install their development versions with
     `easystats::install_latest()`.
 
@@ -266,26 +231,6 @@ For details, see:
 | error bars | [`ggplot2::geom_errorbar()`](https://ggplot2.tidyverse.org/reference/geom_linerange.html) | `errorbar.args` |
 | vertical line | [`ggplot2::geom_vline()`](https://ggplot2.tidyverse.org/reference/geom_abline.html) | `vline.args` |
 | label with statistical details | [`ggrepel::geom_label_repel()`](https://ggrepel.slowkow.com/reference/geom_text_repel.html) | `stats.label.args` |
-
-## Random-effects meta-analysis
-
-Below is a summary of:
-
-- the statistical test carried out for inferential statistics
-
-- the type of effect size estimate and a measure of uncertainty for this
-  estimate
-
-- the functions used internally to compute these details
-
-**Hypothesis testing and effect size estimation**
-
-|  |  |  |  |  |
-|----|----|----|----|----|
-| Type | Test | Effect size | CI available? | Function used |
-| Parametric | Meta-analysis via random-effects models | *beta* | Yes | [`metafor::rma()`](https://wviechtb.github.io/metafor/reference/rma.uni.html) |
-| Robust | Meta-analysis via robust random-effects models | *beta* | Yes | [`metaplus::metaplus()`](https://rdrr.io/pkg/metaplus/man/metaplus.html) |
-| Bayesian | Meta-analysis via Bayesian random-effects models | *beta* | Yes | [`metaBMA::meta_random()`](https://danheck.github.io/metaBMA/reference/meta_random.html) |
 
 ## Examples
 

@@ -46,7 +46,7 @@ for model selection: the smaller the Akaike's Information Criterion
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "ggstatsplot",
-  "description": "Extension of ggplot2 that creates graphics with details from statistical tests included in the plots themselves. Supports parametric, nonparametric, robust, and Bayesian versions of t-test/ANOVA, correlation analyses, contingency table analysis, meta-analysis, and regression analyses.",
+  "description": "Extension of ggplot2 that creates graphics with details from statistical tests included in the plots themselves. Supports parametric, nonparametric, robust, and Bayesian versions of t-test/ANOVA, correlation analyses, contingency table analysis, and regression analyses.",
   "url": "https://www.indrapatil.com/ggstatsplot/",
   "codeRepository": "https://github.com/IndrajeetPatil/ggstatsplot",
   "programmingLanguage": {
@@ -153,9 +153,6 @@ for model selection: the smaller the Akaike's Information Criterion
 <span>  digits <span class="op">=</span> <span class="fl">2L</span>,</span>
 <span>  exclude.intercept <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  effectsize.type <span class="op">=</span> <span class="st">"omega"</span>,</span>
-<span>  meta.analytic.effect <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  meta.type <span class="op">=</span> <span class="st">"parametric"</span>,</span>
-<span>  bf.message <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  sort <span class="op">=</span> <span class="st">"none"</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -188,8 +185,7 @@ tidy data frame. If a data frame, it <em>must</em> contain a column named
 <code>estimate</code> (estimates of coefficients or other quantities of interest). A
 <code>term</code> column (names of predictors) is recommended; if absent, terms are
 named <code>term_1</code>, <code>term_2</code>, etc. Columns <code>conf.low</code> and <code>conf.high</code> are
-needed for error bars, <code>statistic</code> and <code>p.value</code> for labels, and
-<code>std.error</code> for meta-analysis.</p></dd>
+needed for error bars, and <code>statistic</code> and <code>p.value</code> for labels.</p></dd>
 
 
 <dt id="arg-statistic">statistic<a class="anchor" aria-label="anchor" href="#arg-statistic"></a></dt>
@@ -228,30 +224,6 @@ excluded from the plot (Default: <code>FALSE</code>).</p></dd>
 <code>"omega"</code>, the unbiased estimator).</p></dd>
 
 
-<dt id="arg-meta-analytic-effect">meta.analytic.effect<a class="anchor" aria-label="anchor" href="#arg-meta-analytic-effect"></a></dt>
-<dd><p>Logical that decides whether to display a
-subtitle with results from a meta-analysis via linear (mixed-effects)
-models (Default: <code>FALSE</code>). If <code>TRUE</code>, <code>subtitle</code> is ignored. This is mostly
-relevant if a data frame with estimates and their standard errors is
-entered.</p></dd>
-
-
-<dt id="arg-meta-type">meta.type<a class="anchor" aria-label="anchor" href="#arg-meta-type"></a></dt>
-<dd><p>Type of statistics used to carry out random-effects
-meta-analysis. If <code>"parametric"</code> (default), <code><a href="https://wviechtb.github.io/metafor/reference/rma.uni.html" class="external-link">metafor::rma()</a></code> will be
-used. If <code>"robust"</code>, <code><a href="https://rdrr.io/pkg/metaplus/man/metaplus.html" class="external-link">metaplus::metaplus()</a></code> will be used. If <code>"bayes"</code>,
-<code><a href="https://danheck.github.io/metaBMA/reference/meta_random.html" class="external-link">metaBMA::meta_random()</a></code> will be used.</p></dd>
-
-
-<dt id="arg-bf-message">bf.message<a class="anchor" aria-label="anchor" href="#arg-bf-message"></a></dt>
-<dd><p>Logical that decides whether results from running a
-Bayesian meta-analysis assuming that the effect size <em>d</em> varies across
-studies with standard deviation <em>t</em> (i.e., a random-effects analysis)
-are displayed in the caption. Relevant only if
-<code>meta.analytic.effect = TRUE</code> and <code>meta.type = "parametric"</code> (Default:
-<code>TRUE</code>).</p></dd>
-
-
 <dt id="arg-sort">sort<a class="anchor" aria-label="anchor" href="#arg-sort"></a></dt>
 <dd><p>If <code>"none"</code> (default), do not sort; if <code>"ascending"</code> or
 <code>"descending"</code>, sort by increasing or decreasing coefficient value,
@@ -271,14 +243,12 @@ respectively.</p></dd>
 
 
 <dt id="arg-subtitle">subtitle<a class="anchor" aria-label="anchor" href="#arg-subtitle"></a></dt>
-<dd><p>The text for the plot subtitle. Ignored if
-<code>meta.analytic.effect = TRUE</code>.</p></dd>
+<dd><p>The text for the plot subtitle.</p></dd>
 
 
 <dt id="arg-caption">caption<a class="anchor" aria-label="anchor" href="#arg-caption"></a></dt>
 <dd><p>The text for the plot caption. It will be replaced by model
-fit indices (AIC and BIC), if available, or by the Bayesian meta-analysis
-results (see <code>bf.message</code>).</p></dd>
+fit indices (AIC and BIC), if available.</p></dd>
 
 
 <dt id="arg-only-significant">only.significant<a class="anchor" aria-label="anchor" href="#arg-only-significant"></a></dt>
@@ -359,9 +329,7 @@ the plot as data frames.</p>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
 
-<ol><li><p>For meta-analysis, you will be asked to install the needed package
-(<code>{metafor}</code>, <code>{metaplus}</code>, or <code>{metaBMA}</code>) if it is unavailable.</p></li>
-<li><p>Rows with a missing <code>estimate</code> are always removed. If labels are
+<ol><li><p>Rows with a missing <code>estimate</code> are always removed. If labels are
 requested, rows where <code>statistic</code>, <code>std.error</code>, or <code>p.value</code> is missing
 are kept but get no label.</p></li>
 <li><p>New model classes are frequently added to <code>{easystats}</code> packages, so it
@@ -372,16 +340,6 @@ can help to install their development versions with
     <h2 id="summary-of-graphics">Summary of graphics<a class="anchor" aria-label="anchor" href="#summary-of-graphics"></a></h2>
 
 <table class="table table"><tr><td>graphical element</td><td><code>geom</code> used</td><td>argument for further modification</td></tr><tr><td>regression estimate</td><td><code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">ggplot2::geom_point()</a></code></td><td><code>point.args</code></td></tr><tr><td>error bars</td><td><code><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">ggplot2::geom_errorbar()</a></code></td><td><code>errorbar.args</code></td></tr><tr><td>vertical line</td><td><code><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">ggplot2::geom_vline()</a></code></td><td><code>vline.args</code></td></tr><tr><td>label with statistical details</td><td><code><a href="https://ggrepel.slowkow.com/reference/geom_text_repel.html" class="external-link">ggrepel::geom_label_repel()</a></code></td><td><code>stats.label.args</code></td></tr></table></div>
-    <div class="section level2">
-    <h2 id="random-effects-meta-analysis">Random-effects meta-analysis<a class="anchor" aria-label="anchor" href="#random-effects-meta-analysis"></a></h2>
-
-
-
-
-<p>Below is a summary of:</p><ul><li><p>the statistical test carried out for inferential statistics</p></li>
-<li><p>the type of effect size estimate and a measure of uncertainty for this estimate</p></li>
-<li><p>the functions used internally to compute these details</p></li>
-</ul><p><strong>Hypothesis testing and effect size estimation</strong></p><table class="table table"><tr><td>Type</td><td>Test</td><td>Effect size</td><td>CI available?</td><td>Function used</td></tr><tr><td>Parametric</td><td>Meta-analysis via random-effects models</td><td><em>beta</em></td><td>Yes</td><td><code><a href="https://wviechtb.github.io/metafor/reference/rma.uni.html" class="external-link">metafor::rma()</a></code></td></tr><tr><td>Robust</td><td>Meta-analysis via robust random-effects models</td><td><em>beta</em></td><td>Yes</td><td><code><a href="https://rdrr.io/pkg/metaplus/man/metaplus.html" class="external-link">metaplus::metaplus()</a></code></td></tr><tr><td>Bayesian</td><td>Meta-analysis via Bayesian random-effects models</td><td><em>beta</em></td><td>Yes</td><td><code><a href="https://danheck.github.io/metaBMA/reference/meta_random.html" class="external-link">metaBMA::meta_random()</a></code></td></tr></table></div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
