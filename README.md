@@ -64,27 +64,6 @@ A BibTeX entry for LaTeX users is
   }
 ```
 
-## Acknowledgments
-
-I would like to thank all the contributors to `{ggstatsplot}` who
-pointed out bugs or requested features I hadn’t considered. I would
-especially like to thank other package developers (especially Daniel
-Lüdecke, Dominique Makowski, Mattan S. Ben-Shachar, Brenton Wiernik,
-Patrick Mair, Salvatore Mangiafico, etc.) who have patiently and
-diligently answered my relentless questions and supported feature
-requests in their projects. I also want to thank Chuck Powell for his
-initial contributions to the package.
-
-The hexsticker was generously designed by Sarah Otterstetter (Max Planck
-Institute for Human Development, Berlin). This package has also
-benefited from the larger `#rstats` community on Twitter, LinkedIn, and
-`StackOverflow`.
-
-Thanks are also due to my postdoc advisers (Mina Cikara and Fiery
-Cushman at Harvard University; Iyad Rahwan at Max Planck Institute for
-Human Development) who patiently supported me spending hundreds (?) of
-hours working on this package rather than what I was paid to do. 😁
-
 ## Documentation and Examples
 
 In addition to the examples below, see:
@@ -751,3 +730,10 @@ In case you use the GUI software [`jamovi`](https://www.jamovi.org/),
 you can install a module called
 [`jjstatsplot`](https://github.com/sbalci/jjstatsplot), which is a
 wrapper around `{ggstatsplot}`.
+
+## Acknowledgments
+
+I am grateful to my academic advisors for their support during the
+development of this package, and to all contributors to `{ggstatsplot}`,
+`{statsExpressions}`, and their downstream packages—through code, bug
+reports, feature suggestions, and ongoing maintenance.
