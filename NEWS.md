@@ -10,8 +10,8 @@
   went beyond a regression coefficient plot, making it an ill-fitted addition
   to `ggcoefstats()`. Core regression and custom data-frame plotting remain
   unchanged; users conducting meta-analyses should use dedicated packages such
-  as `{metafor}`, `{meta}`, or `{metaBMA}` (or `statsExpressions::meta_analysis()`
-  directly).
+  as `{metafor}`, `{meta}`, or `{metaBMA}` directly together with
+  visualizations specifically designed for meta-analysis.
 
 ## MINOR CHANGES
 
