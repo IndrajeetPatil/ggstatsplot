@@ -18,9 +18,8 @@
   conducting meta-analyses should use dedicated packages such as
   [metafor](https://www.metafor-project.org),
   [meta](https://github.com/guido-s/meta/), or
-  [metaBMA](https://github.com/danheck/metaBMA) (or
-  [`statsExpressions::meta_analysis()`](https://www.indrapatil.com/statsExpressions/reference/meta_analysis.html)
-  directly).
+  [metaBMA](https://github.com/danheck/metaBMA) directly together with
+  visualizations specifically designed for meta-analysis.
 
 ### MINOR CHANGES
 
