@@ -14,7 +14,7 @@ Description: Extension of 'ggplot2', 'ggstatsplot' creates graphics with
     bar charts) data. Currently, it supports the most common types of
     statistical approaches and tests: parametric, nonparametric, robust,
     and Bayesian versions of t-test/ANOVA, correlation analyses,
-    contingency table analysis, meta-analysis, and regression analyses.
+    contingency table analysis, and regression analyses.
     References: Patil (2021) <doi:10.21105/joss.03167>.
 License: MIT + file LICENSE
 URL: https://www.indrapatil.com/ggstatsplot/,
@@ -51,9 +51,6 @@ Suggests:
     knitr (>= 1.52),
     lme4 (>= 2.1-0),
     MASS (>= 7.3-66),
-    metaBMA (>= 0.6.9),
-    metafor (>= 5.2-1),
-    metaplus (>= 1.0-10),
     patrick (>= 0.3.1),
     psych (>= 2.6.9),
     rmarkdown (>= 2.32),

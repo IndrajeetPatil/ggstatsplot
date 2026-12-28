@@ -11,11 +11,10 @@ seeded before the call, including default statistical computations.
 ## Coverage policy
 
 Benchmark the main plotting entry points rather than every public export.
-Exclude meta-analysis workloads, helpers, extractors, theme functions, plot
-combiners, and grouped wrappers. `ggcoefstats()` benchmarks ordinary regression
-with the default `meta.analytic.effect = FALSE`; it never pools model coefficients.
-Keep datasets, target names, and repetition counts stable, and update the
-catalogue when the main API changes.
+Exclude helpers, extractors, theme functions, plot combiners, and grouped
+wrappers. `ggcoefstats()` benchmarks ordinary linear-model regression
+coefficients. Keep datasets, target names, and repetition counts stable, and
+update the catalogue when the main API changes.
 
 | Target/function | Workload |
 | --- | --- |
@@ -27,7 +26,7 @@ catalogue when the main API changes.
 | `ggbarstats()` | Hair and eye counts |
 | `ggscatterstats()` | Car weight versus fuel efficiency |
 | `ggcorrmat()` | Three-variable car correlation matrix |
-| `ggcoefstats()` | Linear-model coefficients without meta-analysis |
+| `ggcoefstats()` | Linear-model coefficients |
 
 Use positional API calls and omit default-valued arguments to keep workloads
 readable as single-line calls. Expand counted fixtures before the calls rather

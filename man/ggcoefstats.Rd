@@ -12,9 +12,6 @@ ggcoefstats(
   digits = 2L,
   exclude.intercept = FALSE,
   effectsize.type = "omega",
-  meta.analytic.effect = FALSE,
-  meta.type = "parametric",
-  bf.message = TRUE,
   sort = "none",
   xlab = NULL,
   ylab = NULL,
@@ -42,8 +39,7 @@ tidy data frame. If a data frame, it \emph{must} contain a column named
 \code{estimate} (estimates of coefficients or other quantities of interest). A
 \code{term} column (names of predictors) is recommended; if absent, terms are
 named \code{term_1}, \code{term_2}, etc. Columns \code{conf.low} and \code{conf.high} are
-needed for error bars, \code{statistic} and \code{p.value} for labels, and
-\code{std.error} for meta-analysis.}
+needed for error bars, and \code{statistic} and \code{p.value} for labels.}
 
 \item{statistic}{Relevant statistic for the model (\code{"t"}, \code{"f"}, \code{"z"}, or
 \code{"chi"}) in the label. Relevant only if \code{x} is a \emph{data frame}; if it is
@@ -69,24 +65,6 @@ excluded from the plot (Default: \code{FALSE}).}
 \code{es_type} argument of \code{\link[parameters:model_parameters]{parameters::model_parameters()}} (Default:
 \code{"omega"}, the unbiased estimator).}
 
-\item{meta.analytic.effect}{Logical that decides whether to display a
-subtitle with results from a meta-analysis via linear (mixed-effects)
-models (Default: \code{FALSE}). If \code{TRUE}, \code{subtitle} is ignored. This is mostly
-relevant if a data frame with estimates and their standard errors is
-entered.}
-
-\item{meta.type}{Type of statistics used to carry out random-effects
-meta-analysis. If \code{"parametric"} (default), \code{\link[metafor:rma]{metafor::rma()}} will be
-used. If \code{"robust"}, \code{\link[metaplus:metaplus]{metaplus::metaplus()}} will be used. If \code{"bayes"},
-\code{\link[metaBMA:meta_random]{metaBMA::meta_random()}} will be used.}
-
-\item{bf.message}{Logical that decides whether results from running a
-Bayesian meta-analysis assuming that the effect size \emph{d} varies across
-studies with standard deviation \emph{t} (i.e., a random-effects analysis)
-are displayed in the caption. Relevant only if
-\code{meta.analytic.effect = TRUE} and \code{meta.type = "parametric"} (Default:
-\code{TRUE}).}
-
 \item{sort}{If \code{"none"} (default), do not sort; if \code{"ascending"} or
 \code{"descending"}, sort by increasing or decreasing coefficient value,
 respectively.}
@@ -97,12 +75,10 @@ respectively.}
 
 \item{title}{The text for the plot title.}
 
-\item{subtitle}{The text for the plot subtitle. Ignored if
-\code{meta.analytic.effect = TRUE}.}
+\item{subtitle}{The text for the plot subtitle.}
 
 \item{caption}{The text for the plot caption. It will be replaced by model
-fit indices (AIC and BIC), if available, or by the Bayesian meta-analysis
-results (see \code{bf.message}).}
+fit indices (AIC and BIC), if available.}
 
 \item{only.significant}{If \code{TRUE}, only stats labels for significant effects
 (\emph{p} < \code{0.05}) are shown (Default: \code{FALSE}). This can be helpful when a
@@ -179,8 +155,6 @@ For details, see:
 }
 \note{
 \enumerate{
-\item For meta-analysis, you will be asked to install the needed package
-(\code{{metafor}}, \code{{metaplus}}, or \code{{metaBMA}}) if it is unavailable.
 \item Rows with a missing \code{estimate} are always removed. If labels are
 requested, rows where \code{statistic}, \code{std.error}, or \code{p.value} is missing
 are kept but get no label.
@@ -197,26 +171,6 @@ can help to install their development versions with
    vertical line \tab \code{ggplot2::geom_vline()} \tab \code{vline.args} \cr
    label with statistical details \tab \code{ggrepel::geom_label_repel()} \tab \code{stats.label.args} \cr
 }
-}
-
-\section{Random-effects meta-analysis}{
-
-
-
-Below is a summary of:
-\itemize{
-\item the statistical test carried out for inferential statistics
-\item the type of effect size estimate and a measure of uncertainty for this estimate
-\item the functions used internally to compute these details
-}
-
-\strong{Hypothesis testing and effect size estimation}\tabular{lllll}{
-   Type \tab Test \tab Effect size \tab CI available? \tab Function used \cr
-   Parametric \tab Meta-analysis via random-effects models \tab \emph{beta} \tab Yes \tab \code{metafor::rma()} \cr
-   Robust \tab Meta-analysis via robust random-effects models \tab \emph{beta} \tab Yes \tab \code{metaplus::metaplus()} \cr
-   Bayesian \tab Meta-analysis via Bayesian random-effects models \tab \emph{beta} \tab Yes \tab \code{metaBMA::meta_random()} \cr
-}
-
 }
 
 \examples{
