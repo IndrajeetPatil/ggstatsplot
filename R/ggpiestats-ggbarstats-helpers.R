@@ -114,23 +114,16 @@ descriptive_data <- function(
   label.content = "percentage",
   digits.perc = 1L
 ) {
-  all_lvls <- levels(pull(data, {{ x }}))
-
-  .cat_counter(data, {{ x }}, {{ y }}) |>
-    # Drop unused factor levels (including any absent y levels after filtering)
-    # before complete() so it only expands to observed y groups, not all
-    # factor levels defined on y that happen to have no data in this subset.
-    droplevels() |>
-    # Normalize x to a plain (unordered) factor so tidyr::complete()'s internal
-    # full_join does not fail when the original x was an ordered factor.
-    mutate({{ x }} := factor({{ x }}, all_lvls, ordered = FALSE)) |>
-    # Fill in zero-count rows for missing (y, x) combinations so all panels
-    # produce structurally identical data; patchwork can then deduplicate guides.
-    tidyr::complete(
-      {{ y }},
-      {{ x }} := factor(all_lvls, all_lvls),
-      fill = list(counts = 0L, perc = 0)
+  data |>
+    ungroup() |>
+    mutate(
+      {{ x }} := factor({{ x }}, levels({{ x }}), ordered = FALSE),
+      # no panel or bar for `y` levels absent from the data
+      across({{ y }}, droplevels)
     ) |>
+    # Keep zero-count rows for unobserved (y, x) combinations so all panels
+    # produce structurally identical data; patchwork can then deduplicate guides.
+    .cat_counter({{ x }}, {{ y }}, .drop = FALSE) |>
     mutate(
       .label = if_else(
         counts == 0L,
@@ -150,12 +143,11 @@ descriptive_data <- function(
 #' @title Counts and percentages across grouping variables
 #' @autoglobal
 #' @noRd
-.cat_counter <- function(data, x, y = NULL) {
+.cat_counter <- function(data, x, y = NULL, .drop = TRUE) {
   data |>
     ungroup() |>
-    count({{ y }}, {{ x }}, .drop = TRUE, name = "counts") |>
-    mutate(perc = (counts / sum(counts)) * 100, .by = {{ y }}) |>
-    arrange(desc({{ x }}))
+    count({{ y }}, {{ x }}, .drop = .drop, name = "counts") |>
+    mutate(perc = (counts / sum(counts)) * 100, .by = {{ y }})
 }
 
 #' @title A data frame with chi-squared test results
@@ -166,6 +158,7 @@ onesample_data <- function(data, x, y, digits = 2L, ratio = NULL) {
     group_modify(.f = ~ .chisq_test_safe(., {{ x }}, ratio)) |>
     ungroup()
   descriptive_summary <- .cat_counter(data, {{ y }}) |>
+    arrange(desc({{ y }})) |>
     mutate(N = paste0("(n = ", .prettyNum(counts), ")"))
 
   full_join(
