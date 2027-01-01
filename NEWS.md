@@ -24,6 +24,11 @@
   functions now warn with the underlying error instead of silently omitting
   the results from the plot (#1207).
 
+- The legend title of `ggpiestats()` and `ggbarstats()` can now be changed with
+  standard `{ggplot2}` code, such as `labs(fill = "title")` in
+  `ggplot.component`. Previously, such changes were ignored, and customizing
+  the legend with `guides()` removed its title.
+
 # ggstatsplot 1.1.4
 
 ## BUG FIXES
