@@ -365,11 +365,9 @@ extract_stats(p)
 #> NULL
 #> 
 #> $descriptive_data
-#> # A tibble: 2 × 4
-#>   vs    counts  perc .label
-#>   <fct>  <int> <dbl> <chr> 
-#> 1 0         18  56.2 56%   
-#> 2 1         14  43.8 44%   
+#>   vs counts  perc .label
+#> 1  0     18 56.25    56%
+#> 2  1     14 43.75    44%
 #> 
 #> $one_sample_data
 #> NULL
