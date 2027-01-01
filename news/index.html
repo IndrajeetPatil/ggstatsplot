@@ -98,6 +98,7 @@
 <h3 id="minor-changes-1-1-4-9000">MINOR CHANGES<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-4-9000"></a></h3>
 <ul><li><p>Pairwise comparisons in <code><a href="../reference/ggpiestats.html">ggpiestats()</a></code> and <code><a href="../reference/ggbarstats.html">ggbarstats()</a></code> now use Pearson’s chi-squared tests instead of Fisher’s exact tests, following <a href="https://www.indrapatil.com/statsExpressions/" class="external-link">statsExpressions</a>. Fisher’s exact test failed for many moderately large tables, so their pairwise comparisons were silently missing.</p></li>
 <li><p>When a statistical test or other plot component fails, the plotting functions now warn with the underlying error instead of silently omitting the results from the plot (<a href="https://github.com/IndrajeetPatil/ggstatsplot/issues/1207" class="external-link">#1207</a>).</p></li>
+<li><p>The legend title of <code><a href="../reference/ggpiestats.html">ggpiestats()</a></code> and <code><a href="../reference/ggbarstats.html">ggbarstats()</a></code> can now be changed with standard <a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a> code, such as <code>labs(fill = "title")</code> in <code>ggplot.component</code>. Previously, such changes were ignored, and customizing the legend with <code><a href="https://ggplot2.tidyverse.org/reference/guides.html" class="external-link">guides()</a></code> removed its title.</p></li>
 </ul></div>
 </div>
     <div class="section level2">

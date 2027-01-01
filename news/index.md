@@ -38,6 +38,17 @@
   omitting the results from the plot
   ([\#1207](https://github.com/IndrajeetPatil/ggstatsplot/issues/1207)).
 
+- The legend title of
+  [`ggpiestats()`](https://www.indrapatil.com/ggstatsplot/reference/ggpiestats.md)
+  and
+  [`ggbarstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggbarstats.md)
+  can now be changed with standard
+  [ggplot2](https://ggplot2.tidyverse.org) code, such as
+  `labs(fill = "title")` in `ggplot.component`. Previously, such changes
+  were ignored, and customizing the legend with
+  [`guides()`](https://ggplot2.tidyverse.org/reference/guides.html)
+  removed its title.
+
 ## ggstatsplot 1.1.4
 
 CRAN release: 2026-10-22

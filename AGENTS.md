@@ -71,6 +71,9 @@ or `{ google: ... }`. `make hooks` runs both.
   examples do not, so do not remove a marker because the test suite
   covers its code.
 
+- Do not add tests for behavior that existing tests or snapshots already
+  cover; a refactoring usually needs no new tests.
+
 - Set seeds before tests that use random or Bayesian computations.
   Suppress warnings only when a test intentionally exercises a
   warning-producing path.
