@@ -128,7 +128,8 @@ test_that(".eval_f surfaces errors as warnings", {
   f <- function() stop("Not working", call. = FALSE)
   expect_warning(
     expect_null(.eval_f(f)),
-    regexp = "results are omitted from the plot"
+    regexp = "results are omitted from the plot",
+    class = "ggstatsplot_computation_failed"
   )
   expect_no_warning(expect_null(.eval_f(f, .quiet = TRUE)))
 })
