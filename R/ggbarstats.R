@@ -175,8 +175,7 @@ ggbarstats <- function(
     ) +
     ggtheme +
     theme(panel.grid.major.x = element_blank()) +
-    guides(fill = guide_legend(title = legend.title %||% as_name(x))) +
-    paletteer::scale_fill_paletteer_d(palette, name = "", drop = FALSE)
+    paletteer::scale_fill_paletteer_d(palette, drop = FALSE)
 
   # proportion test ------------------------------------------
 
@@ -218,6 +217,7 @@ ggbarstats <- function(
     labs(
       x = if (test == "two.way") xlab %||% as_name(y) else xlab,
       y = ylab,
+      fill = legend.title %||% as_name(x),
       subtitle = subtitle,
       title = title,
       caption = caption

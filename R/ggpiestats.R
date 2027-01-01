@@ -221,10 +221,9 @@ ggpiestats <- function(
   plotPie <- plotPie +
     coord_polar(theta = "y") +
     scale_y_continuous(breaks = NULL) +
-    paletteer::scale_fill_paletteer_d(palette, name = "", drop = FALSE) +
+    paletteer::scale_fill_paletteer_d(palette, drop = FALSE) +
     ggtheme +
-    theme(panel.grid = element_blank(), axis.ticks = element_blank()) +
-    guides(fill = guide_legend(override.aes = list(color = NA)))
+    theme(panel.grid = element_blank(), axis.ticks = element_blank())
 
   # sample size + proportion test ------------------------------------------
 
@@ -245,11 +244,11 @@ ggpiestats <- function(
     labs(
       x = NULL,
       y = NULL,
+      fill = legend.title %||% as_name(x),
       subtitle = subtitle,
       title = title,
       caption = caption
     ) +
-    guides(fill = guide_legend(title = legend.title %||% as_name(x))) +
     ggplot.component
 }
 
