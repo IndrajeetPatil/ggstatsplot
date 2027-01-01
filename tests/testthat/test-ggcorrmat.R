@@ -42,7 +42,8 @@ test_that("Bayesian correlation matrix marks no cell as non-significant", {
   p <- ggcorrmat(anscombe, type = "bayes")
 
   # no cell is crossed out, so there is no p-value adjustment caption
-  expect_shape(ggplot2::layer_data(p, 3L), nrow = 0L)
+  geoms <- vapply(p$layers, \(l) class(l$geom)[[1L]], character(1L))
+  expect_identical(unname(geoms), c("GeomTile", "GeomText"))
   expect_null(ggplot2::get_labs(p)$caption)
 })
 

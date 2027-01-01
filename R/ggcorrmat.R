@@ -165,9 +165,12 @@ ggcorrmat <- function(
 
   plot_corr <- .eval_f(
     ggcorrplot::ggcorrplot,
-    corr = as.matrix(select(mpc_df, matches("^parameter|^r"))),
-    p.mat = as.matrix(select(mpc_df, matches("^parameter|^p"))),
-    sig.level = if (type == "bayes") Inf else sig.level,
+    corr = as.matrix(mpc_df),
+    # Bayesian correlations have no p-values, so no cell is crossed out
+    p.mat = if (type != "bayes") {
+      as.matrix(select(mpc_df, all_of(c("Parameter1", "Parameter2", "p"))))
+    },
+    sig.level = sig.level,
     ggtheme = ggtheme,
     colors = colors,
     type = matrix.type,
