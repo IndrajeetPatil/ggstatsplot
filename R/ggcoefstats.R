@@ -329,7 +329,7 @@ ggcoefstats <- function(
 
   # check if there are repeated terms (relevant for `maov`, `lqm`, etc.)
   # nocov start
-  if (anyDuplicated(data$term)) {
+  if (anyDuplicated(data$term) > 0L) {
     data <- tidyr::unite(
       data,
       col = "term",
@@ -342,7 +342,7 @@ ggcoefstats <- function(
   }
 
   # halt if there are still repeated terms
-  if (anyDuplicated(data$term)) {
+  if (anyDuplicated(data$term) > 0L) {
     rlang::abort("Elements in `term` column must be unique.")
   }
   # nocov end
