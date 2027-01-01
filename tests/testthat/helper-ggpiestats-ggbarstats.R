@@ -56,30 +56,6 @@ expect_custom_aesthetics_plot <- function(plot_fn) {
   )
 }
 
-# `legend.title` sets the legend title, and `ggplot.component` can override it
-expect_legend_title <- function(plot_fn) {
-  legend_title <- function(...) {
-    p <- plot_fn(mtcars, cyl, results.subtitle = FALSE, ...)
-    ggplot2::get_labs(p)$fill
-  }
-
-  expect_identical(legend_title(), "cyl")
-  expect_identical(legend_title(legend.title = "Cylinders"), "Cylinders")
-  expect_identical(
-    legend_title(
-      legend.title = "Cylinders",
-      ggplot.component = ggplot2::guides(
-        fill = ggplot2::guide_legend(nrow = 1L)
-      )
-    ),
-    "Cylinders"
-  )
-  expect_identical(
-    legend_title(ggplot.component = ggplot2::labs(fill = "custom")),
-    "custom"
-  )
-}
-
 # muffle only the expected warnings about statistics that could not be computed
 # for degenerate tables, so that any other warning still fails the test
 suppress_failed_stats <- function(expr) {

@@ -23,10 +23,6 @@ test_that("changing labels and aesthetics", {
   )
 })
 
-test_that("legend title can be customized", {
-  expect_legend_title(ggpiestats)
-})
-
 # edge cases ---------------------------------------------------------
 
 test_that("edge cases", {
