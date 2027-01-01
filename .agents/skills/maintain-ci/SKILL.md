@@ -71,3 +71,6 @@ Windows job runs `R CMD check` without tests.
 
 CI pins the Air version in the shared `check-formatting` workflow, so an older
 local Air can disagree with CI.
+
+CI lints with the development version of lintr (`r-lib/lintr`), so new linters
+can fail there before they reach the CRAN release that `make lint` uses.
