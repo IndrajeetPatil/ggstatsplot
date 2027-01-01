@@ -78,15 +78,38 @@ test_that(".cat_counter preserves factor order and returns no empty groups", {
 
   expect_false(dplyr::is_grouped_df(result))
   expect_identical(grouped_result, result)
-  expect_identical(as.character(result$y), c("g2", "g1", "g2", "g1"))
-  expect_identical(as.character(result$x), c("b", "b", "a", "a"))
-  expect_identical(result$counts, c(1L, 1L, 1L, 2L))
+  expect_identical(as.character(result$y), c("g2", "g2", "g1", "g1"))
+  expect_identical(as.character(result$x), c("a", "b", "a", "b"))
+  expect_identical(result$counts, c(1L, 1L, 2L, 1L))
   expect_identical(
     result$perc,
-    c(1 / 2 * 100, 1 / 3 * 100, 1 / 2 * 100, 2 / 3 * 100)
+    c(1 / 2 * 100, 1 / 2 * 100, 2 / 3 * 100, 1 / 3 * 100)
   )
   expect_identical(levels(result$y), c("g2", "g1", "unused"))
   expect_identical(levels(result$x), c("a", "b", "unused"))
+})
+
+# descriptive_data -----------------------------------------------------
+
+test_that("descriptive_data keeps empty `x` levels but not empty `y` levels", {
+  df <- tibble::tibble(
+    y = factor(c("g1", "g1", "g2"), levels = c("g2", "g1", "unused")),
+    x = factor(c("a", "b", "a"), levels = c("b", "a", "unused"), ordered = TRUE)
+  )
+
+  result <- descriptive_data(df, x, y)
+
+  expect_identical(
+    result$y,
+    factor(rep(c("g2", "g1"), each = 3L), levels = c("g2", "g1"))
+  )
+  expect_identical(
+    result$x,
+    factor(rep(levels(df$x), 2L), levels = levels(df$x))
+  )
+  expect_identical(result$counts, c(0L, 1L, 0L, 1L, 1L, 0L))
+  expect_identical(result$perc, c(0, 100, 0, 50, 50, 0))
+  expect_identical(result$.label, c(NA, "100%", NA, "50%", "50%", NA))
 })
 
 # .validate_palette ------------------------------------
