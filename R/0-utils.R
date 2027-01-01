@@ -129,6 +129,7 @@
       if (!.quiet) {
         rlang::warn(
           "Computation failed, so its results are omitted from the plot.",
+          class = "ggstatsplot_computation_failed",
           parent = e
         )
       }

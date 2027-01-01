@@ -123,7 +123,7 @@ test_that("failed statistics are reported instead of silently omitted", {
 
   p <- expect_warning(
     ggscatterstats(df, x, y, bf.message = FALSE),
-    regexp = "results are omitted from the plot"
+    class = "ggstatsplot_computation_failed"
   )
   expect_null(extract_subtitle(p))
 })

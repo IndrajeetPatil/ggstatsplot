@@ -59,20 +59,7 @@ expect_custom_aesthetics_plot <- function(plot_fn) {
 # muffle only the expected warnings about statistics that could not be computed
 # for degenerate tables, so that any other warning still fails the test
 suppress_failed_stats <- function(expr) {
-  withCallingHandlers(
-    expr,
-    warning = function(w) {
-      if (
-        grepl(
-          "results are omitted from the plot",
-          conditionMessage(w),
-          fixed = TRUE
-        )
-      ) {
-        invokeRestart("muffleWarning")
-      }
-    }
-  )
+  suppressWarnings(expr, classes = "ggstatsplot_computation_failed")
 }
 
 # plots where `y` or `x` has a single level
