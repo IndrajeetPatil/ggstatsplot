@@ -61,6 +61,28 @@ args = [
   "--deny=Assisted-by",
 ]
 
+# Catches prose/Markdown agent attribution in commit messages (commit-msg) and
+# PR titles/bodies (manual stage in CI); kept off pre-commit so docs/configs
+# describing the ban are not flagged.
+[[repos.hooks]]
+id = "deny-pattern"
+alias = "deny-agent-attribution"
+name = "deny coding agent attribution"
+stages = [
+  "commit-msg",
+  "manual",
+]
+args = [
+  "-i",
+  '(?:generated|authored|written|created|assisted)\s+(?:by|with)\s+(?:\[)?(?:claude(?:\s+code)?|codex|copilot|cursor|aider|devin|windsurf|antigravity)\b',
+  '(?:generated|authored|written|created|assisted)\s+(?:by|with)\s+\[(?:gemini|openai|anthropic)\b',
+  'claude\.ai/(?:code|chat|share)|claude\.com/claude-code',
+  "(?m)^(?:claude-session|ai-generated-by|generated-by|generated-with|assisted-by):",
+  '(?m)^co-authored-by:\s*(?:(?:github|openai|anthropic|google)\s+)?(?:claude|codex|copilot|gemini|cursor|aider|devin|windsurf|antigravity)\b',
+  '(?m)^co-authored-by:[^\r\n]*(?:@(?:anthropic|openai)\.com|\+copilot@users\.noreply\.github\.com)',
+  "🤖",
+]
+
 [[repos.hooks]]
 id = "check-shebang-scripts-are-executable"
 
