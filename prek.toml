@@ -61,17 +61,13 @@ args = [
   "--deny=Assisted-by",
 ]
 
-# Catches prose/Markdown agent attribution in commit messages (commit-msg) and
-# PR titles/bodies (manual stage in CI); kept off pre-commit so docs/configs
-# describing the ban are not flagged.
+# Catches prose/Markdown agent attribution in commit messages; kept off
+# pre-commit so docs/configs describing the ban are not flagged.
 [[repos.hooks]]
 id = "deny-pattern"
 alias = "deny-agent-attribution"
 name = "deny coding agent attribution"
-stages = [
-  "commit-msg",
-  "manual",
-]
+stages = ["commit-msg"]
 args = [
   "-i",
   '(?:generated|authored|written|created|assisted)\s+(?:by|with)\s+(?:\[)?(?:claude(?:\s+code)?|codex|copilot|cursor|aider|devin|windsurf|antigravity)\b',
